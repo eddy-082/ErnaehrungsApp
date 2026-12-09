@@ -28,6 +28,7 @@ export const typography = {
   footnote: style(13, 18, '400', -0.08), // Abschnitts-Kopf/-Fuß in Listen
   caption1: style(12, 16, '400', 0),
   caption2: style(11, 13, '400', 0.07),
+  tabBarLabel: style(10, 12, '500', 0.12), // Beschriftung unter den Tab-Bar-Symbolen
 } as const;
 
 export type TypographyVariant = keyof typeof typography;

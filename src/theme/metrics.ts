@@ -26,6 +26,7 @@ export const sizes = {
   buttonHeight: 50, // großer Button (z. B. "Weiter")
   navBarHeight: 44,
   tabBarHeight: 49,
+  tabBarIconSize: 28, // Symbolgröße in der Tab Bar
   listIconSize: 29, // Icon-Kachel links in Listenzellen (wie in den iOS-Einstellungen)
   separatorWidth: 0.5,
 } as const;

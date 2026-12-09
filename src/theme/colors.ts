@@ -41,6 +41,12 @@ export type ColorTokens = {
   // Trennlinien
   separator: string;
   opaqueSeparator: string;
+
+  // Leisten (Tab Bar, Navigationsleiste): leicht durchscheinendes "Chrome"-Material
+  barBackground: string;
+  barBorder: string;
+  // Nicht ausgewählte Tabs in der Tab Bar
+  tabBarInactive: string;
 };
 
 export const lightColors: ColorTokens = {
@@ -76,6 +82,10 @@ export const lightColors: ColorTokens = {
 
   separator: 'rgba(60, 60, 67, 0.29)',
   opaqueSeparator: '#C6C6C8',
+
+  barBackground: 'rgba(249, 249, 249, 0.94)',
+  barBorder: 'rgba(0, 0, 0, 0.3)',
+  tabBarInactive: '#999999',
 };
 
 export const darkColors: ColorTokens = {
@@ -111,4 +121,8 @@ export const darkColors: ColorTokens = {
 
   separator: 'rgba(84, 84, 88, 0.6)',
   opaqueSeparator: '#38383A',
+
+  barBackground: 'rgba(22, 22, 22, 0.94)',
+  barBorder: 'rgba(255, 255, 255, 0.15)',
+  tabBarInactive: '#999999',
 };

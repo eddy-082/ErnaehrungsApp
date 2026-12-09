@@ -9,13 +9,15 @@ import { AppText } from './AppText';
 type Props = {
   /** Großer iOS-Titel oben links (Large Title) */
   title?: string;
+  /** Kleine graue Zeile über dem Titel, z. B. das heutige Datum */
+  overline?: string;
   children?: ReactNode;
   /** grouped (grau, für Listen) oder plain (weiß) */
   background?: 'grouped' | 'plain';
 };
 
 /** Bildschirm im iOS-Stil: Safe Area, scrollbar, mit Large Title. */
-export function Screen({ title, children, background = 'grouped' }: Props) {
+export function Screen({ title, overline, children, background = 'grouped' }: Props) {
   const theme = useTheme();
   const backgroundColor =
     background === 'grouped' ? theme.colors.systemGroupedBackground : theme.colors.systemBackground;
@@ -25,6 +27,11 @@ export function Screen({ title, children, background = 'grouped' }: Props) {
       <ScrollView contentContainerStyle={{ paddingBottom: theme.spacing.xxxl }}>
         {title ? (
           <View style={{ paddingHorizontal: theme.spacing.l, paddingTop: theme.spacing.s }}>
+            {overline ? (
+              <AppText variant="footnote" color="secondaryLabel" weight="600" style={{ textTransform: 'uppercase' }}>
+                {overline}
+              </AppText>
+            ) : null}
             <AppText variant="largeTitle" accessibilityRole="header">
               {title}
             </AppText>
