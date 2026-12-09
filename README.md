@@ -4,6 +4,12 @@ App, die anhand deiner Ernährung und deines Budgets einen ausgewogenen Wochenpl
 
 Aktueller Stand: leeres Grundgerüst im iOS-Stil mit dem Titel „Ernährungsplaner“.
 
+## iOS-Design
+
+Die App folgt Apples Human Interface Guidelines. Farben, Schriften und Abstände liegen zentral in `src/theme`,
+die wiederverwendbaren Bausteine (Bildschirm, Liste, Zeile, Button, Text) in `src/components/ios`.
+Die Regeln dazu stehen in [CLAUDE.md](CLAUDE.md).
+
 ## Technik
 
 - [Expo](https://expo.dev) (React Native, TypeScript)

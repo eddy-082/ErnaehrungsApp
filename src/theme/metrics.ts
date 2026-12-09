@@ -1,0 +1,31 @@
+// Abstände, Radien und Größen nach iOS-Standard (in pt).
+
+// 4-pt-Raster
+export const spacing = {
+  xxs: 2,
+  xs: 4,
+  s: 8,
+  m: 12,
+  l: 16, // Standard-Seitenrand (Layout Margin) auf dem iPhone
+  xl: 20,
+  xxl: 24,
+  xxxl: 32,
+} as const;
+
+export const radius = {
+  small: 8,
+  medium: 10, // Grouped-Inset-Listen, Buttons
+  large: 12,
+  xlarge: 16,
+  pill: 999,
+} as const;
+
+export const sizes = {
+  minTouchTarget: 44, // Mindestgröße für antippbare Elemente (HIG)
+  listRowMinHeight: 44,
+  buttonHeight: 50, // großer Button (z. B. "Weiter")
+  navBarHeight: 44,
+  tabBarHeight: 49,
+  listIconSize: 29, // Icon-Kachel links in Listenzellen (wie in den iOS-Einstellungen)
+  separatorWidth: 0.5,
+} as const;
