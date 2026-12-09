@@ -7,11 +7,10 @@ export function RecipesScreen() {
 
   return (
     <Screen title="Rezepte">
-      <ListSection header="Kategorien" footer="Rezepte folgen bald.">
-        <ListRow title="Frühstück" value="0" leading={<ListIcon symbol="☀︎" color={colors.systemOrange} />} />
-        <ListRow title="Mittagessen" value="0" leading={<ListIcon symbol="◐" color={colors.systemGreen} />} />
-        <ListRow title="Abendessen" value="0" leading={<ListIcon symbol="☾" color={colors.systemIndigo} />} />
-        <ListRow title="Snacks" value="0" leading={<ListIcon symbol="✦" color={colors.systemPink} />} />
+      <ListSection footer="Rezepte passend zu deiner Ernährung folgen bald.">
+        <ListRow title="Alle Rezepte" value="0" leading={<ListIcon symbol="☰" color={colors.systemOrange} />} />
+        <ListRow title="Favoriten" value="0" leading={<ListIcon symbol="★" color={colors.systemYellow} />} />
+        <ListRow title="Schnell und einfach" value="0" leading={<ListIcon symbol="⏱︎" color={colors.systemGreen} />} />
       </ListSection>
     </Screen>
   );

@@ -47,6 +47,12 @@ export type ColorTokens = {
   barBorder: string;
   // Nicht ausgewählte Tabs in der Tab Bar
   tabBarInactive: string;
+  // Schatten unter schwebenden Elementen (Floating Button)
+  shadow: string;
+  // Abdunklung hinter einem Sheet
+  overlay: string;
+  // Griff oben am Sheet
+  grabber: string;
 };
 
 export const lightColors: ColorTokens = {
@@ -86,6 +92,9 @@ export const lightColors: ColorTokens = {
   barBackground: 'rgba(249, 249, 249, 0.94)',
   barBorder: 'rgba(0, 0, 0, 0.3)',
   tabBarInactive: '#999999',
+  shadow: '#000000',
+  overlay: 'rgba(0, 0, 0, 0.4)',
+  grabber: 'rgba(60, 60, 67, 0.3)',
 };
 
 export const darkColors: ColorTokens = {
@@ -125,4 +134,7 @@ export const darkColors: ColorTokens = {
   barBackground: 'rgba(22, 22, 22, 0.94)',
   barBorder: 'rgba(255, 255, 255, 0.15)',
   tabBarInactive: '#999999',
+  shadow: '#000000',
+  overlay: 'rgba(0, 0, 0, 0.6)',
+  grabber: 'rgba(235, 235, 245, 0.3)',
 };

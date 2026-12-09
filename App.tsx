@@ -2,13 +2,16 @@ import { useState } from 'react';
 import { View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
-import { TabBar, TabItem } from './src/components/ios';
+import { FloatingButton, TabBar, TabItem } from './src/components/ios';
+import { AddSheet } from './src/screens/AddSheet';
 import { HomeScreen } from './src/screens/HomeScreen';
+import { ProfileScreen } from './src/screens/ProfileScreen';
 import { RecipesScreen } from './src/screens/RecipesScreen';
 import { ShoppingListScreen } from './src/screens/ShoppingListScreen';
 import { WeekPlanScreen } from './src/screens/WeekPlanScreen';
+import { ThemeProvider } from './src/theme';
 
-type TabKey = 'home' | 'shopping' | 'week' | 'recipes';
+type TabKey = 'home' | 'shopping' | 'week' | 'recipes' | 'profile';
 
 // Die vier Hauptbereiche der App, in der Reihenfolge der Tab Bar
 const TABS: TabItem<TabKey>[] = [
@@ -16,6 +19,7 @@ const TABS: TabItem<TabKey>[] = [
   { key: 'shopping', title: 'Einkauf', symbol: 'cart' },
   { key: 'week', title: 'Wochenplan', symbol: 'calendar' },
   { key: 'recipes', title: 'Rezepte', symbol: 'book' },
+  { key: 'profile', title: 'Profil', symbol: 'person' },
 ];
 
 const SCREENS: Record<TabKey, () => React.JSX.Element> = {
@@ -23,18 +27,26 @@ const SCREENS: Record<TabKey, () => React.JSX.Element> = {
   shopping: ShoppingListScreen,
   week: WeekPlanScreen,
   recipes: RecipesScreen,
+  profile: ProfileScreen,
 };
 
 export default function App() {
   const [tab, setTab] = useState<TabKey>('home');
+  const [addOpen, setAddOpen] = useState(false);
   const ActiveScreen = SCREENS[tab];
 
   return (
     <SafeAreaProvider>
-      <View style={{ flex: 1 }}>
-        <ActiveScreen />
-      </View>
-      <TabBar tabs={TABS} selected={tab} onSelect={setTab} />
+      <ThemeProvider>
+        <View style={{ flex: 1 }}>
+          <ActiveScreen />
+          {/* Schwebt über allen Bereichen, direkt über der Tab Bar */}
+          <FloatingButton accessibilityLabel="Hinzufügen" onPress={() => setAddOpen(true)} />
+        </View>
+        <TabBar tabs={TABS} selected={tab} onSelect={setTab} />
+        {/* Sheet liegt über allem, auch über der Tab Bar */}
+        <AddSheet visible={addOpen} onClose={() => setAddOpen(false)} />
+      </ThemeProvider>
     </SafeAreaProvider>
   );
 }

@@ -1,6 +1,6 @@
 import Svg, { Circle, Path, Rect } from 'react-native-svg';
 
-export type SymbolName = 'house' | 'cart' | 'calendar' | 'book';
+export type SymbolName = 'house' | 'cart' | 'calendar' | 'book' | 'person' | 'plus';
 
 type Props = {
   name: SymbolName;
@@ -77,6 +77,18 @@ export function Symbol({ name, size, color, filled, knockoutColor = 'transparent
           />
         </>
       )}
+      {name === 'person' && (
+        <>
+          <Circle cx={12} cy={8} r={3.9} fill={filled ? color : 'none'} {...stroke} />
+          <Path
+            d="M4.6 20.2 C4.6 16.4 7.9 14.2 12 14.2 C16.1 14.2 19.4 16.4 19.4 20.2 Z"
+            fill={filled ? color : 'none'}
+            {...stroke}
+          />
+        </>
+      )}
+
+      {name === 'plus' && <Path d="M12 5 V19 M5 12 H19" {...stroke} strokeWidth={2.2} />}
     </Svg>
   );
 }

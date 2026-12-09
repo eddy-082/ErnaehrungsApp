@@ -27,6 +27,12 @@ export const sizes = {
   navBarHeight: 44,
   tabBarHeight: 49,
   tabBarIconSize: 28, // Symbolgröße in der Tab Bar
+  floatingButton: 56, // runder Floating Button unten rechts
+  avatar: 60, // Profilbild in der Profilzeile
+  switchWidth: 51, // iOS-Schalter (UISwitch)
+  switchHeight: 31,
+  grabberWidth: 36, // Griff oben am Sheet
+  grabberHeight: 5,
   listIconSize: 29, // Icon-Kachel links in Listenzellen (wie in den iOS-Einstellungen)
   separatorWidth: 0.5,
 } as const;

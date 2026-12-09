@@ -1,17 +1,16 @@
-import { ListIcon, ListRow, ListSection, Screen } from '../components/ios';
-import { useTheme } from '../theme';
+import { ListRow, ListSection, Screen } from '../components/ios';
 
 /** Übersicht: Infos zum heutigen Tag (vorerst Platzhalter). */
 export function HomeScreen() {
-  const theme = useTheme();
   const today = new Date().toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' });
 
   return (
     <Screen title="Übersicht" overline={today}>
-      <ListSection header="Heute essen" footer="Sobald dein Wochenplan steht, siehst du hier die Mahlzeiten des Tages.">
-        <ListRow title="Frühstück" value="Noch offen" leading={<ListIcon symbol="☀︎" color={theme.colors.systemOrange} />} />
-        <ListRow title="Mittagessen" value="Noch offen" leading={<ListIcon symbol="◐" color={theme.colors.systemGreen} />} />
-        <ListRow title="Abendessen" value="Noch offen" leading={<ListIcon symbol="☾" color={theme.colors.systemIndigo} />} />
+      <ListSection
+        header="Mahlzeiten"
+        footer="Du entscheidest selbst, wie oft du am Tag isst. Sobald dein Wochenplan steht, siehst du hier die Mahlzeiten von heute."
+      >
+        <ListRow title="Noch keine Mahlzeiten geplant" subtitle="Plane zuerst deine Woche" />
       </ListSection>
 
       <ListSection header="Tagesziel">

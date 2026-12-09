@@ -24,7 +24,9 @@ export function Screen({ title, overline, children, background = 'grouped' }: Pr
 
   return (
     <SafeAreaView style={[styles.screen, { backgroundColor }]} edges={['top', 'left', 'right']}>
-      <ScrollView contentContainerStyle={{ paddingBottom: theme.spacing.xxxl }}>
+      <ScrollView style={styles.screen}
+        // Unten Platz lassen, damit der Floating Button keine Inhalte verdeckt
+        contentContainerStyle={{ paddingBottom: theme.sizes.floatingButton + theme.spacing.xxxl }}>
         {title ? (
           <View style={{ paddingHorizontal: theme.spacing.l, paddingTop: theme.spacing.s }}>
             {overline ? (

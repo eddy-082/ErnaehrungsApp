@@ -24,21 +24,17 @@ type Props = {
 export function ListRow({ title, subtitle, value, leading, trailing, onPress, destructive }: Props) {
   const theme = useTheme();
 
-  return (
-    <Pressable
-      onPress={onPress}
-      disabled={!onPress}
-      accessibilityRole={onPress ? 'button' : undefined}
-      style={({ pressed }) => ({
-        minHeight: theme.sizes.listRowMinHeight,
-        flexDirection: 'row',
-        alignItems: 'center',
-        paddingHorizontal: theme.spacing.l,
-        paddingVertical: theme.spacing.m - 1,
-        gap: theme.spacing.m,
-        backgroundColor: pressed ? theme.colors.systemFill : 'transparent',
-      })}
-    >
+  const rowStyle = {
+    minHeight: theme.sizes.listRowMinHeight,
+    flexDirection: 'row' as const,
+    alignItems: 'center' as const,
+    paddingHorizontal: theme.spacing.l,
+    paddingVertical: theme.spacing.m - 1,
+    gap: theme.spacing.m,
+  };
+
+  const content = (
+    <>
       {leading}
       <View style={{ flex: 1 }}>
         <AppText color={destructive ? 'systemRed' : 'label'}>{title}</AppText>
@@ -55,6 +51,19 @@ export function ListRow({ title, subtitle, value, leading, trailing, onPress, de
           ›
         </AppText>
       ) : null}
+    </>
+  );
+
+  // Nicht antippbare Zeilen sind eine einfache View, damit z. B. ein Schalter darin bedienbar bleibt
+  if (!onPress) return <View style={rowStyle}>{content}</View>;
+
+  return (
+    <Pressable
+      onPress={onPress}
+      accessibilityRole="button"
+      style={({ pressed }) => [rowStyle, { backgroundColor: pressed ? theme.colors.systemFill : 'transparent' }]}
+    >
+      {content}
     </Pressable>
   );
 }
