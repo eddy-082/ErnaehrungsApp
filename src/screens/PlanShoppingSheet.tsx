@@ -1,7 +1,19 @@
 import { useState } from 'react';
 import { View } from 'react-native';
 
-import { AppText, Button, ListRow, ListSection, RemoveButton, Sheet, Stepper, TextField } from '../components/ios';
+import {
+  AppText,
+  Button,
+  CalendarPicker,
+  ChipGroup,
+  ListRow,
+  ListSection,
+  RemoveButton,
+  Sheet,
+  Stepper,
+  TextField,
+} from '../components/ios';
+import { EMPTY_PREFERENCES, PREFERENCE_OPTIONS, PREFERENCE_TITLES, PreferenceGroup, Preferences } from '../data';
 import { PlannedDay, dayTotals, shoppingCost, suggestDishes, totalCost, usePlan } from '../state/plan';
 import { recipeSubtitle } from './RecipesScreen';
 import { useTheme } from '../theme';
@@ -14,23 +26,38 @@ type Props = {
   onDone: () => void;
 };
 
+/** Die nächsten 7 Tage ab heute */
+function nextWeek(): Date[] {
+  const today = new Date();
+  return Array.from({ length: 7 }, (_, i) => {
+    const d = addDays(today, i);
+    return new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  });
+}
+
+/** z. B. „Mi., 9. Dez.“ */
+const shortDay = (d: Date) => d.toLocaleDateString('de-DE', { weekday: 'short', day: 'numeric', month: 'short' });
+
 /**
- * „Einkauf planen“ in zwei Schritten:
- * 1. Tage, Budget und Gerichte pro Tag angeben
- * 2. Vorgeschlagene Gerichte prüfen, unpassende entfernen, Plan übernehmen
+ * „Einkauf planen“ in drei Schritten:
+ * 1. Tage im Kalender wählen, Budget und Gerichte pro Tag angeben
+ * 2. Vorlieben: bevorzugte Beilagen, Eiweißquellen und Gemüse (optional)
+ * 3. Vorgeschlagene Gerichte prüfen, unpassende entfernen, Plan übernehmen
  */
 export function PlanShoppingSheet({ visible, onClose, onDone }: Props) {
   const theme = useTheme();
   const { setPlan } = usePlan();
-  const [step, setStep] = useState<'settings' | 'suggestions'>('settings');
-  const [days, setDays] = useState(7);
+  const [step, setStep] = useState<'settings' | 'preferences' | 'suggestions'>('settings');
+  const [dates, setDates] = useState<Date[]>(nextWeek);
   const [budgetText, setBudgetText] = useState('');
   const [dishesPerDay, setDishesPerDay] = useState(2);
+  const [preferences, setPreferences] = useState<Preferences>(EMPTY_PREFERENCES);
   const [suggestions, setSuggestions] = useState<PlannedDay[]>([]);
 
   const budget = parseAmount(budgetText);
+  const days = dates.length;
   const totalDishes = days * dishesPerDay;
-  const lastDay = addDays(new Date(), days - 1);
+  const chosenCount = Object.values(preferences).reduce((n, list) => n + list.length, 0);
 
   const close = () => {
     onClose();
@@ -38,7 +65,7 @@ export function PlanShoppingSheet({ visible, onClose, onDone }: Props) {
   };
 
   const suggest = () => {
-    setSuggestions(suggestDishes({ days, budget, dishesPerDay }));
+    setSuggestions(suggestDishes({ dates, budget, dishesPerDay, preferences }));
     setStep('suggestions');
   };
 
@@ -60,26 +87,32 @@ export function PlanShoppingSheet({ visible, onClose, onDone }: Props) {
         onClose={close}
         title="Einkauf planen"
         size="large"
-        footer={<Button title="Gerichte vorschlagen" onPress={suggest} disabled={budget <= 0} />}
+        footer={<Button title="Weiter" onPress={() => setStep('preferences')} disabled={budget <= 0 || days === 0} />}
       >
         <ListSection
-          header="Zeitraum"
-          footer={days === 1 ? 'Nur für heute.' : `Von heute bis ${dayLabel(lastDay)}`}
+          header="Tage"
+          footer={
+            days === 0
+              ? 'Tippe auf die Tage, für die du einkaufen willst.'
+              : days === 1
+                ? `1 Tag: ${shortDay(dates[0])}`
+                : `${days} Tage: ${shortDay(dates[0])} bis ${shortDay(dates[days - 1])}`
+          }
         >
-          <ListRow
-            title="Tage"
-            trailing={
-              <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.spacing.m }}>
-                <AppText color="secondaryLabel">{days}</AppText>
-                <Stepper value={days} onChange={setDays} min={1} max={14} accessibilityLabel="Tage" />
-              </View>
-            }
-          />
+          <CalendarPicker selected={dates} onChange={setDates} />
+          <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+            <Button variant="plain" title="Nächste 7 Tage" onPress={() => setDates(nextWeek())} />
+            <Button variant="plain" title="Alle abwählen" onPress={() => setDates([])} disabled={days === 0} />
+          </View>
         </ListSection>
 
         <ListSection
           header="Budget"
-          footer={budget > 0 ? `Etwa ${euro(budget / totalDishes)} pro Gericht.` : 'Wie viel willst du höchstens ausgeben?'}
+          footer={
+            budget > 0 && totalDishes > 0
+              ? `Etwa ${euro(budget / totalDishes)} pro Gericht.`
+              : 'Wie viel willst du höchstens ausgeben?'
+          }
         >
           <ListRow
             title="Budget"
@@ -123,6 +156,41 @@ export function PlanShoppingSheet({ visible, onClose, onDone }: Props) {
     );
   }
 
+  if (step === 'preferences') {
+    const groups = Object.keys(PREFERENCE_OPTIONS) as PreferenceGroup[];
+    return (
+      <Sheet
+        visible={visible}
+        onClose={close}
+        title="Vorlieben"
+        size="large"
+        leftAction={{ title: 'Zurück', onPress: () => setStep('settings') }}
+        rightAction={
+          chosenCount ? { title: 'Zurücksetzen', onPress: () => setPreferences(EMPTY_PREFERENCES) } : undefined
+        }
+        footer={<Button title="Gerichte vorschlagen" onPress={suggest} />}
+      >
+        {groups.map((group, i) => (
+          <ListSection
+            key={group}
+            header={PREFERENCE_TITLES[group]}
+            footer={
+              i === groups.length - 1
+                ? 'Wähle, worauf du in diesen Tagen Lust hast. Nichts gewählt heißt: alles ist recht. Beilagen und Eiweiß gelten für die Hauptgerichte.'
+                : undefined
+            }
+          >
+            <ChipGroup
+              options={Object.keys(PREFERENCE_OPTIONS[group])}
+              selected={preferences[group]}
+              onChange={(list) => setPreferences({ ...preferences, [group]: list })}
+            />
+          </ListSection>
+        ))}
+      </Sheet>
+    );
+  }
+
   const cost = totalCost(suggestions);
   const shopping = shoppingCost(suggestions);
   const count = suggestions.reduce((n, d) => n + d.dishes.length, 0);
@@ -136,7 +204,7 @@ export function PlanShoppingSheet({ visible, onClose, onDone }: Props) {
       onClose={close}
       title="Vorschläge"
       size="large"
-      leftAction={{ title: 'Zurück', onPress: () => setStep('settings') }}
+      leftAction={{ title: 'Zurück', onPress: () => setStep('preferences') }}
       footer={<Button title="Plan übernehmen" onPress={finish} disabled={count === 0} />}
     >
       <ListSection

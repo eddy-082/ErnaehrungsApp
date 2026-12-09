@@ -4,6 +4,13 @@ import { RECIPES } from './generated/recipes';
 import type { Diet, Ingredient, Meal, Recipe, RecipeIngredient } from './types';
 
 export { RECIPES, INGREDIENTS };
+export {
+  EMPTY_PREFERENCES,
+  PREFERENCE_OPTIONS,
+  PREFERENCE_TITLES,
+  preferenceScore,
+} from './preferences';
+export type { PreferenceGroup, Preferences } from './preferences';
 export type { Diet, Ingredient, Meal, Nutrients, Recipe, RecipeIngredient } from './types';
 
 const BY_ID = new Map(INGREDIENTS.map((i) => [i.id, i]));

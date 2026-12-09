@@ -1,6 +1,8 @@
 // iOS-Bausteine der App. Neue Bildschirme werden nur aus diesen Bausteinen gebaut.
 export { AppText } from './AppText';
 export { Button } from './Button';
+export { CalendarPicker } from './CalendarPicker';
+export { ChipGroup } from './ChipGroup';
 export { FloatingButton } from './FloatingButton';
 export { ListIcon, ListRow, RemoveButton } from './ListRow';
 export { ListSection } from './ListSection';

@@ -2,13 +2,18 @@
 // Vorerst nur im Speicher der App (geht beim Neustart verloren).
 import { ReactNode, createContext, useContext, useState } from 'react';
 
-import { Meal, RECIPES, Recipe, ingredient } from '../data';
-import { addDays } from '../utils/format';
+import { Meal, Preferences, RECIPES, Recipe, ingredient, preferenceScore } from '../data';
 
 export type PlannedDish = { id: string; recipe: Recipe };
 export type PlannedDay = { date: Date; dishes: PlannedDish[] };
 
-export type PlanSettings = { days: number; budget: number; dishesPerDay: number };
+export type PlanSettings = {
+  /** Gewählte Tage, sortiert */
+  dates: Date[];
+  budget: number;
+  dishesPerDay: number;
+  preferences: Preferences;
+};
 
 type PlanState = { plan: PlannedDay[] | null; setPlan: (plan: PlannedDay[]) => void };
 
@@ -67,30 +72,37 @@ function useStock(recipe: Recipe, stock: Map<string, number>): void {
 }
 
 /**
- * Schlägt Rezepte für den Zeitraum vor, ab heute.
- * Rechnet mit dem echten Einkauf (ganze Packungen) und bevorzugt Rezepte, die Reste
- * schon gekaufter Packungen aufbrauchen. So bleibt der Einkauf im Budget, und es bleibt
- * weniger übrig. Für Abwechslung wird aus den passendsten Rezepten zufällig gewählt;
- * jedes Rezept kommt erst wieder dran, wenn alle anderen seiner Art einmal dran waren.
+ * Ein Planungsdurchgang für die gewählten Tage.
+ * 1. Vorlieben (Beilagen, Eiweiß, Gemüse) zuerst: es kommen nur Rezepte in Frage,
+ *    die (fast) so gut passen wie das beste noch verfügbare.
+ * 2. Budget: gerechnet wird mit dem echten Einkauf (ganze Packungen); Rezepte, die Reste
+ *    schon gekaufter Packungen aufbrauchen, sind günstiger und werden bevorzugt.
+ * Für Abwechslung wird aus den passendsten Rezepten zufällig gewählt; jedes Rezept kommt
+ * erst wieder dran, wenn alle anderen seiner Art einmal dran waren.
  */
-export function suggestDishes({ days, budget, dishesPerDay }: PlanSettings): PlannedDay[] {
+function planOnce({ dates, budget, dishesPerDay, preferences }: PlanSettings): PlannedDay[] {
   const slots = DAY_SLOTS[Math.min(Math.max(dishesPerDay, 1), 6)];
   const pools: Record<Meal, Recipe[]> = { breakfast: [], main: [], snack: [] };
   const stock = new Map<string, number>();
   let spent = 0;
-  let left = days * slots.length;
+  let left = dates.length * slots.length;
+  const reservePerDish = (budget / Math.max(left, 1)) * 0.6;
 
-  const today = new Date();
-  return Array.from({ length: days }, (_, day) => ({
-    date: addDays(today, day),
+  return dates.map((date, day) => ({
+    date,
     dishes: slots.map((meal, i) => {
       if (pools[meal].length === 0) pools[meal] = shuffle(RECIPES.filter((r) => r.meal === meal));
-      const fair = (budget - spent) / left; // was pro Gericht im Schnitt noch übrig ist
+      // Bezahlbar ist, was für jedes übrige Gericht noch gut die Hälfte des Durchschnitts
+      // übrig lässt (spätere Gerichte nutzen oft Reste). So darf eine Packung Hähnchen am
+      // Anfang mehr kosten, wenn ihr Rest später weiterverwendet wird.
+      const affordable = budget - spent - (left - 1) * reservePerDish;
       const ranked = pools[meal]
-        .map((recipe) => ({ recipe, cost: extraCost(recipe, stock) }))
+        .map((recipe) => ({ recipe, cost: extraCost(recipe, stock), score: preferenceScore(recipe, preferences) }))
         .sort((a, b) => a.cost - b.cost);
-      const fitting = ranked.filter((c) => c.cost <= fair);
-      const choices = (fitting.length ? fitting : ranked).slice(0, 4);
+      const fitting = ranked.filter((c) => c.cost <= affordable);
+      const base = fitting.length ? fitting : ranked.slice(0, 8);
+      const best = Math.max(...base.map((c) => c.score));
+      const choices = base.filter((c) => c.score >= best - 1).slice(0, 4);
       const { recipe, cost } = choices[Math.floor(Math.random() * choices.length)];
       pools[meal] = pools[meal].filter((r) => r !== recipe);
       useStock(recipe, stock);
@@ -106,6 +118,29 @@ export function shoppingCost(days: PlannedDay[]): number {
   return shoppingList(days)
     .filter((i) => !i.pantry)
     .reduce((s, i) => s + i.cost, 0);
+}
+
+/**
+ * Plant mehrmals mit Zufall und nimmt den besten Plan: zuerst einer, der ins Budget passt,
+ * dann der mit den meisten Treffern bei den Vorlieben, dann der günstigste.
+ */
+export function suggestDishes(settings: PlanSettings): PlannedDay[] {
+  let best: { plan: PlannedDay[]; fits: boolean; score: number; cost: number } | null = null;
+  for (let attempt = 0; attempt < 30; attempt++) {
+    const plan = planOnce(settings);
+    const cost = shoppingCost(plan);
+    const fits = cost <= settings.budget;
+    const score = plan.reduce(
+      (n, d) => n + d.dishes.reduce((m, x) => m + preferenceScore(x.recipe, settings.preferences), 0),
+      0,
+    );
+    const better =
+      !best ||
+      (fits && !best.fits) ||
+      (fits === best.fits && (fits ? score > best.score || (score === best.score && cost < best.cost) : cost < best.cost));
+    if (better) best = { plan, fits, score, cost };
+  }
+  return best!.plan;
 }
 
 /** Summe der Portionspreise (was die geplanten Gerichte anteilig kosten). */
