@@ -1,0 +1,42 @@
+import { StatusBar } from 'expo-status-bar';
+import { ReactNode } from 'react';
+import { ScrollView, StyleSheet, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+
+import { useTheme } from '../../theme';
+import { AppText } from './AppText';
+
+type Props = {
+  /** Großer iOS-Titel oben links (Large Title) */
+  title?: string;
+  children?: ReactNode;
+  /** grouped (grau, für Listen) oder plain (weiß) */
+  background?: 'grouped' | 'plain';
+};
+
+/** Bildschirm im iOS-Stil: Safe Area, scrollbar, mit Large Title. */
+export function Screen({ title, children, background = 'grouped' }: Props) {
+  const theme = useTheme();
+  const backgroundColor =
+    background === 'grouped' ? theme.colors.systemGroupedBackground : theme.colors.systemBackground;
+
+  return (
+    <SafeAreaView style={[styles.screen, { backgroundColor }]} edges={['top', 'left', 'right']}>
+      <ScrollView contentContainerStyle={{ paddingBottom: theme.spacing.xxxl }}>
+        {title ? (
+          <View style={{ paddingHorizontal: theme.spacing.l, paddingTop: theme.spacing.s }}>
+            <AppText variant="largeTitle" accessibilityRole="header">
+              {title}
+            </AppText>
+          </View>
+        ) : null}
+        {children}
+      </ScrollView>
+      <StatusBar style={theme.dark ? 'light' : 'dark'} />
+    </SafeAreaView>
+  );
+}
+
+const styles = StyleSheet.create({
+  screen: { flex: 1 },
+});
