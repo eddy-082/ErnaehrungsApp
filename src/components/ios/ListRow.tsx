@@ -24,21 +24,17 @@ type Props = {
 export function ListRow({ title, subtitle, value, leading, trailing, onPress, destructive }: Props) {
   const theme = useTheme();
 
-  return (
-    <Pressable
-      onPress={onPress}
-      disabled={!onPress}
-      accessibilityRole={onPress ? 'button' : undefined}
-      style={({ pressed }) => ({
-        minHeight: theme.sizes.listRowMinHeight,
-        flexDirection: 'row',
-        alignItems: 'center',
-        paddingHorizontal: theme.spacing.l,
-        paddingVertical: theme.spacing.m - 1,
-        gap: theme.spacing.m,
-        backgroundColor: pressed ? theme.colors.systemFill : 'transparent',
-      })}
-    >
+  const rowStyle = {
+    minHeight: theme.sizes.listRowMinHeight,
+    flexDirection: 'row' as const,
+    alignItems: 'center' as const,
+    paddingHorizontal: theme.spacing.l,
+    paddingVertical: theme.spacing.m - 1,
+    gap: theme.spacing.m,
+  };
+
+  const content = (
+    <>
       {leading}
       <View style={{ flex: 1 }}>
         <AppText color={destructive ? 'systemRed' : 'label'}>{title}</AppText>
@@ -55,6 +51,19 @@ export function ListRow({ title, subtitle, value, leading, trailing, onPress, de
           ›
         </AppText>
       ) : null}
+    </>
+  );
+
+  // Nicht antippbare Zeilen sind eine einfache View, damit z. B. ein Schalter darin bedienbar bleibt
+  if (!onPress) return <View style={rowStyle}>{content}</View>;
+
+  return (
+    <Pressable
+      onPress={onPress}
+      accessibilityRole="button"
+      style={({ pressed }) => [rowStyle, { backgroundColor: pressed ? theme.colors.systemFill : 'transparent' }]}
+    >
+      {content}
     </Pressable>
   );
 }
@@ -80,5 +89,41 @@ export function ListIcon({ symbol, color }: IconProps) {
         {symbol}
       </AppText>
     </View>
+  );
+}
+
+type RemoveProps = { onPress: () => void; accessibilityLabel: string };
+
+/** Rotes Minus im Kreis zum Entfernen einer Zeile (wie im iOS-Bearbeiten-Modus). */
+export function RemoveButton({ onPress, accessibilityLabel }: RemoveProps) {
+  const theme = useTheme();
+  const size = theme.spacing.xl + theme.spacing.xxs;
+  return (
+    <Pressable
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={accessibilityLabel}
+      style={({ pressed }) => ({
+        width: theme.sizes.minTouchTarget,
+        height: theme.sizes.minTouchTarget,
+        marginRight: -theme.spacing.m,
+        alignItems: 'center',
+        justifyContent: 'center',
+        opacity: pressed ? 0.6 : 1,
+      })}
+    >
+      <View
+        style={{
+          width: size,
+          height: size,
+          borderRadius: theme.radius.pill,
+          backgroundColor: theme.colors.systemRed,
+          alignItems: 'center',
+          justifyContent: 'center',
+        }}
+      >
+        <View style={{ width: size / 2, height: theme.spacing.xxs, borderRadius: 1, backgroundColor: '#FFFFFF' }} />
+      </View>
+    </Pressable>
   );
 }
