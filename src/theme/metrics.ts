@@ -36,5 +36,6 @@ export const sizes = {
   stepperWidth: 94, // Plus/Minus-Regler (UIStepper)
   stepperHeight: 32,
   listIconSize: 29, // Icon-Kachel links in Listenzellen (wie in den iOS-Einstellungen)
+  chipHeight: 34, // Auswahl-Kapsel (ChipGroup)
   separatorWidth: 0.5,
 } as const;
