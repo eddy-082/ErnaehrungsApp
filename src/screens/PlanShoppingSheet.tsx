@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { View } from 'react-native';
 
 import { AppText, Button, ListRow, ListSection, RemoveButton, Sheet, Stepper, TextField } from '../components/ios';
-import { PlannedDay, suggestDishes, totalCost, usePlan } from '../state/plan';
+import { PlannedDay, dayTotals, shoppingCost, suggestDishes, totalCost, usePlan } from '../state/plan';
+import { recipeSubtitle } from './RecipesScreen';
 import { useTheme } from '../theme';
 import { addDays, dayLabel, euro, parseAmount } from '../utils/format';
 
@@ -98,7 +99,10 @@ export function PlanShoppingSheet({ visible, onClose, onDone }: Props) {
           />
         </ListSection>
 
-        <ListSection header="Gerichte" footer={`Insgesamt ${totalDishes} Gerichte.`}>
+        <ListSection
+          header="Gerichte"
+          footer={`Insgesamt ${totalDishes} Gerichte. Bei 2 Gerichten: Frühstück und Hauptgericht, ab 4 auch Snacks.`}
+        >
           <ListRow
             title="Pro Tag"
             trailing={
@@ -120,7 +124,11 @@ export function PlanShoppingSheet({ visible, onClose, onDone }: Props) {
   }
 
   const cost = totalCost(suggestions);
+  const shopping = shoppingCost(suggestions);
   const count = suggestions.reduce((n, d) => n + d.dishes.length, 0);
+  const avgKcal = Math.round(
+    suggestions.reduce((n, d) => n + dayTotals(d).kcal, 0) / Math.max(suggestions.length, 1),
+  );
 
   return (
     <Sheet
@@ -131,26 +139,36 @@ export function PlanShoppingSheet({ visible, onClose, onDone }: Props) {
       leftAction={{ title: 'Zurück', onPress: () => setStep('settings') }}
       footer={<Button title="Plan übernehmen" onPress={finish} disabled={count === 0} />}
     >
-      <ListSection footer="Beispielgerichte – die echte Berechnung nach deiner Ernährung und echten Preisen folgt.">
+      <ListSection
+        footer={
+          (shopping > budget ? 'Günstiger geht es mit diesen Rezepten nicht. ' : '') +
+          `Ganze Packungen zu Normalpreisen von Aldi und Lidl. Davon verbrauchst du ca. ${euro(cost)}, der Rest bleibt als Vorrat.`
+        }
+      >
         <ListRow title="Gerichte" value={String(count)} />
-        <ListRow title="Geschätzte Kosten" value={euro(cost)} />
+        <ListRow title="Einkauf ca." value={euro(shopping)} />
         <ListRow title="Budget" value={euro(budget)} />
+        <ListRow title="Kalorien pro Tag (Ø)" value={`${avgKcal} kcal`} />
       </ListSection>
 
       {suggestions.map((day, dayIndex) => (
-        <ListSection key={day.date.toDateString()} header={dayLabel(day.date)}>
+        <ListSection
+          key={day.date.toDateString()}
+          header={dayLabel(day.date)}
+          footer={day.dishes.length ? `${dayTotals(day).kcal} kcal · ${Math.round(dayTotals(day).protein)} g Eiweiß` : undefined}
+        >
           {day.dishes.length === 0 ? (
             <ListRow title="Keine Gerichte" subtitle="Alle entfernt" />
           ) : (
             day.dishes.map((dish) => (
               <ListRow
                 key={dish.id}
-                title={dish.name}
-                subtitle={`ca. ${euro(dish.price)} · ${dish.minutes} Min.`}
+                title={dish.recipe.name}
+                subtitle={recipeSubtitle(dish.recipe)}
                 trailing={
                   <RemoveButton
                     onPress={() => remove(dayIndex, dish.id)}
-                    accessibilityLabel={`${dish.name} entfernen`}
+                    accessibilityLabel={`${dish.recipe.name} entfernen`}
                   />
                 }
               />

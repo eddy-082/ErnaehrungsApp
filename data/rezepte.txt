@@ -1,0 +1,410 @@
+# Rezeptsammlung des Ernährungsplaners. Alle Mengen für 2 Portionen.
+# Aufbau je Rezept (Leerzeile dazwischen):
+#   Name | Mahlzeit (frühstück, hauptgericht, snack) | Minuten
+#   Zutaten: id Menge (g bzw. ml, „st“ = Stück), durch Komma getrennt
+#   Schritte, durch „|“ getrennt
+# Nährwerte, Preis und Ernährungsform (vegan/vegetarisch) berechnet scripts/build-data.py.
+
+Haferflocken mit Banane | frühstück | 5
+haferflocken 120, haferdrink 400, banane 2st
+Haferflocken mit Haferdrink kurz aufkochen und 2 Minuten quellen lassen. | Bananen in Scheiben schneiden und darauf geben.
+
+Overnight Oats mit Beeren | frühstück | 5
+haferflocken 100, joghurt 200, milch 200, beeren_tk 150, chiasamen 20, honig 20
+Haferflocken, Joghurt, Milch und Chiasamen verrühren. | Über Nacht in den Kühlschrank stellen. | Morgens mit Beeren und Honig servieren.
+
+Porridge mit Apfel und Zimt | frühstück | 10
+haferflocken 120, milch 400, apfel 1st, walnuesse 20, honig 15
+Haferflocken mit Milch unter Rühren 5 Minuten köcheln. | Apfel klein schneiden und unterheben. | Mit Walnüssen und Honig servieren.
+
+Skyr mit Beeren und Nüssen | frühstück | 5
+skyr 300, heidelbeeren 150, mandeln 30, honig 20
+Skyr in Schalen geben. | Beeren und gehackte Mandeln darauf verteilen, mit Honig beträufeln.
+
+Joghurt mit Müsli und Apfel | frühstück | 5
+joghurt 300, haferflocken 80, apfel 1st, sonnenblumenkerne 20, rosinen 20
+Apfel raspeln. | Mit Joghurt, Haferflocken, Kernen und Rosinen mischen.
+
+Rührei mit Vollkornbrot | frühstück | 10
+eier 4st, milch 40, butter 10, vollkornbrot 150, schnittlauch 10, salz 2
+Eier mit Milch und Salz verquirlen. | In Butter bei mittlerer Hitze stocken lassen. | Mit Schnittlauch auf Brot servieren.
+
+Rührei mit Tomaten und Feta | frühstück | 10
+eier 4st, tomaten 2st, feta 60, rapsoel 10, vollkornbrot 100
+Tomaten würfeln und kurz in Öl anbraten. | Verquirlte Eier dazugeben und stocken lassen. | Feta darüberbröseln, mit Brot servieren.
+
+Quarkbrot mit Gurke | frühstück | 5
+vollkornbrot 200, magerquark 150, gurke 150, schnittlauch 10, salz 2
+Quark mit Schnittlauch und Salz verrühren. | Auf das Brot streichen und mit Gurkenscheiben belegen.
+
+Avocado-Toast mit Ei | frühstück | 10
+toast 4st, avocado 1st, eier 2st, zitrone 20, salz 2
+Eier 7 Minuten kochen. | Avocado mit Zitronensaft und Salz zerdrücken. | Auf geröstetes Brot streichen, Ei in Scheiben darauf.
+
+Pfannkuchen mit Apfelmus | frühstück | 20
+weizenmehl 125, milch 250, eier 2st, rapsoel 15, apfelmus 200
+Mehl, Milch und Eier zu einem glatten Teig rühren. | In wenig Öl dünne Pfannkuchen ausbacken. | Mit Apfelmus servieren.
+
+Bananen-Pancakes | frühstück | 20
+banane 2st, eier 2st, haferflocken 80, milch 60, rapsoel 10, heidelbeeren 100
+Bananen zerdrücken, mit Eiern, Haferflocken und Milch verrühren. | Kleine Pancakes in Öl ausbacken. | Mit Heidelbeeren servieren.
+
+Käsebrot mit Paprika | frühstück | 5
+mischbrot 200, gouda 60, paprika 1st, butter 10
+Brot mit Butter bestreichen. | Mit Käse und Paprikastreifen belegen.
+
+Schinkenbrötchen mit Ei | frühstück | 10
+broetchen 2st, kochschinken 60, eier 2st, tomaten 1st, butter 10
+Eier hart kochen. | Brötchen mit Butter, Schinken, Ei- und Tomatenscheiben belegen.
+
+Hüttenkäse-Toast mit Tomate | frühstück | 5
+toast 4st, huettenkaese 200, tomaten 2st, pfeffer 1
+Toast rösten. | Mit Hüttenkäse und Tomatenscheiben belegen, pfeffern.
+
+Chia-Pudding mit Mango | frühstück | 10
+chiasamen 50, sojadrink 300, mango 1st, honig 15
+Chiasamen mit Sojadrink und Honig verrühren, mindestens 2 Stunden kühlen. | Mango würfeln und darauf geben.
+
+Erdnuss-Bananen-Brot | frühstück | 5
+vollkornbrot 200, erdnussmus 40, banane 1st
+Brot mit Erdnussmus bestreichen. | Mit Bananenscheiben belegen.
+
+Hummus-Brot mit Gemüse | frühstück | 5
+vollkornbrot 200, hummus 100, gurke 100, tomaten 1st
+Brot mit Hummus bestreichen. | Mit Gurken- und Tomatenscheiben belegen.
+
+Tofu-Rührei | frühstück | 15
+tofu 200, zwiebel 1st, paprika 1st, rapsoel 10, sojasauce 10, vollkornbrot 100
+Zwiebel und Paprika würfeln und in Öl anbraten. | Tofu zerbröseln, dazugeben und mit Sojasoße würzen. | Mit Brot servieren.
+
+Omelett mit Spinat | frühstück | 15
+eier 4st, spinat 150, gouda 40, rapsoel 10, salz 2
+Spinat in der Pfanne auftauen und Wasser verdampfen lassen. | Verquirlte Eier darübergießen, Käse darauf streuen. | Zugedeckt stocken lassen.
+
+Quark mit Erdbeeren | frühstück | 5
+magerquark 250, milch 50, erdbeeren 200, honig 15
+Quark mit Milch und Honig cremig rühren. | Erdbeeren schneiden und darauf geben.
+
+Schoko-Porridge mit Banane | frühstück | 10
+haferflocken 120, haferdrink 400, kakao 15, banane 1st, honig 15
+Haferflocken, Kakao und Haferdrink 5 Minuten köcheln. | Mit Bananenscheiben und Honig servieren.
+
+Birnen-Joghurt mit Leinsamen | frühstück | 5
+joghurt 300, birne 1st, leinsamen 20, haferflocken 40
+Birne würfeln. | Mit Joghurt, Haferflocken und Leinsamen mischen.
+
+Spaghetti mit Tomatensoße | hauptgericht | 20
+spaghetti 250, passierte_tomaten 500, zwiebel 1st, knoblauch 2st, olivenoel 15, parmesan 20, salz 4
+Spaghetti in Salzwasser kochen. | Zwiebel und Knoblauch in Öl andünsten, Tomaten dazu, 10 Minuten köcheln. | Mit Nudeln und Käse servieren.
+
+Spaghetti Bolognese | hauptgericht | 30
+spaghetti 250, rinderhack 250, tomaten_dose 400, zwiebel 1st, moehren 1st, tomatenmark 20, olivenoel 10, salz 4
+Zwiebel und Möhre fein würfeln. | Hackfleisch in Öl krümelig braten, Gemüse und Tomatenmark kurz mitbraten. | Tomaten dazu, 15 Minuten köcheln. | Mit gekochten Spaghetti servieren.
+
+Linsen-Bolognese | hauptgericht | 30
+vollkornnudeln 250, rote_linsen 100, tomaten_dose 400, zwiebel 1st, moehren 1st, tomatenmark 20, olivenoel 10, salz 4
+Zwiebel und Möhre würfeln und in Öl andünsten. | Linsen, Tomaten, Tomatenmark und 200 ml Wasser dazu, 15 Minuten köcheln. | Mit gekochten Nudeln servieren.
+
+Pasta mit Brokkoli und Parmesan | hauptgericht | 20
+nudeln 250, brokkoli 1st, knoblauch 2st, olivenoel 20, parmesan 30, salz 4
+Nudeln kochen, Brokkoli-Röschen 4 Minuten mitkochen. | Abgießen, mit Knoblauch in Öl schwenken. | Mit Parmesan servieren.
+
+Pasta mit Spinat und Feta | hauptgericht | 20
+nudeln 250, spinat 300, feta 100, knoblauch 2st, sahne 100, salz 3
+Nudeln kochen. | Spinat mit Knoblauch in der Pfanne erhitzen, Sahne dazu. | Feta zerbröseln, alles mischen.
+
+Pasta mit Thunfisch und Tomaten | hauptgericht | 20
+spaghetti 250, thunfisch 150, tomaten_dose 400, zwiebel 1st, olivenoel 10, salz 4
+Spaghetti kochen. | Zwiebel in Öl andünsten, Tomaten dazu, 8 Minuten köcheln. | Thunfisch unterheben und mit den Nudeln servieren.
+
+Champignon-Rahm-Nudeln | hauptgericht | 25
+nudeln 250, champignons 250, zwiebel 1st, schmand 100, petersilie 10, rapsoel 10, salz 3
+Nudeln kochen. | Pilze und Zwiebel in Öl braun anbraten. | Schmand und etwas Nudelwasser einrühren, mit Petersilie und Nudeln mischen.
+
+Zucchini-Pasta mit Hähnchen | hauptgericht | 25
+vollkornnudeln 250, haehnchenbrust 250, zucchini 1st, cherrytomaten 200, olivenoel 15, salz 4
+Nudeln kochen. | Hähnchen in Streifen in Öl anbraten. | Zucchini und Tomaten dazu, 5 Minuten braten, mit Nudeln mischen.
+
+Nudelauflauf mit Gemüse | hauptgericht | 40
+nudeln 250, brokkoli_tk 300, erbsen 150, milch 250, gouda 80, eier 1st, salz 3
+Nudeln kurz vorkochen. | Mit Gemüse in eine Form geben. | Milch, Ei und Salz verquirlen, darübergießen, mit Käse bestreuen. | 25 Minuten bei 200 °C backen.
+
+Kartoffelsuppe | hauptgericht | 35
+kartoffeln 600, moehren 2st, lauch 1st, zwiebel 1st, gemuesebruehe 15, schmand 50, petersilie 10, rapsoel 10
+Gemüse schälen und würfeln. | Zwiebel in Öl andünsten, restliches Gemüse und 1 Liter Brühe dazu. | 20 Minuten kochen, teilweise pürieren, mit Schmand und Petersilie servieren.
+
+Ofenkartoffel mit Kräuterquark | hauptgericht | 45
+kartoffeln 700, magerquark 250, milch 50, schnittlauch 15, knoblauch 1st, rapsoel 15, salz 4
+Kartoffeln halbieren, mit Öl und Salz 40 Minuten bei 200 °C backen. | Quark mit Milch, Schnittlauch und Knoblauch verrühren. | Zusammen servieren.
+
+Bratkartoffeln mit Spiegelei | hauptgericht | 30
+kartoffeln 600, zwiebel 1st, eier 4st, rapsoel 25, gurke 200, salz 4
+Kartoffeln kochen, abkühlen lassen und in Scheiben schneiden. | Mit Zwiebel in Öl knusprig braten. | Spiegeleier braten, mit Gurkensalat servieren.
+
+Linsen-Dal mit Reis | hauptgericht | 30
+rote_linsen 200, reis 150, kokosmilch 200, tomaten_dose 400, zwiebel 1st, knoblauch 2st, ingwer 10, rapsoel 10, salz 4
+Reis kochen. | Zwiebel, Knoblauch und Ingwer in Öl andünsten. | Linsen, Tomaten, Kokosmilch und 300 ml Wasser dazu, 15 Minuten köcheln.
+
+Linseneintopf | hauptgericht | 45
+linsen 200, kartoffeln 300, moehren 2st, lauch 1st, zwiebel 1st, gemuesebruehe 15, essig 15, rapsoel 10
+Gemüse würfeln, Zwiebel in Öl andünsten. | Linsen, Gemüse und 1,2 Liter Brühe dazu, 35 Minuten köcheln. | Mit Essig abschmecken.
+
+Chili sin Carne | hauptgericht | 35
+kidneybohnen 250, mais 285, tomaten_dose 400, paprika 1st, zwiebel 1st, reis 150, rapsoel 10, salz 4
+Reis kochen. | Zwiebel und Paprika in Öl anbraten. | Bohnen, Mais und Tomaten dazu, 15 Minuten köcheln, kräftig würzen.
+
+Chili con Carne | hauptgericht | 40
+rinderhack 250, kidneybohnen 250, mais 140, tomaten_dose 400, paprika 1st, zwiebel 1st, reis 150, salz 4
+Reis kochen. | Hackfleisch mit Zwiebel krümelig braten. | Paprika, Bohnen, Mais und Tomaten dazu, 20 Minuten köcheln.
+
+Bohneneintopf mit Kartoffeln | hauptgericht | 40
+weisse_bohnen 250, kartoffeln 300, moehren 1st, lauch 1st, tomaten_dose 400, gemuesebruehe 10, rapsoel 10
+Gemüse würfeln und in Öl andünsten. | Tomaten, Bohnen und 600 ml Brühe dazu. | 25 Minuten köcheln.
+
+Gemüse-Curry mit Reis | hauptgericht | 30
+reis 150, kokosmilch 250, blumenkohl 400, erbsen 150, moehren 1st, zwiebel 1st, ingwer 10, rapsoel 10, salz 4
+Reis kochen. | Zwiebel und Ingwer in Öl andünsten, Gemüse dazu. | Kokosmilch und 100 ml Wasser dazu, 15 Minuten köcheln, mit Curry würzen.
+
+Kichererbsen-Curry | hauptgericht | 25
+kichererbsen 265, spinat 300, tomaten_dose 400, kokosmilch 200, zwiebel 1st, knoblauch 2st, reis 150, rapsoel 10
+Reis kochen. | Zwiebel und Knoblauch in Öl andünsten. | Tomaten, Kokosmilch, Kichererbsen und Spinat dazu, 10 Minuten köcheln.
+
+Hähnchen-Curry mit Reis | hauptgericht | 30
+haehnchenbrust 300, kokosmilch 250, paprika 1st, zucchini 1st, reis 150, ingwer 10, rapsoel 10, salz 4
+Reis kochen. | Hähnchen in Würfeln in Öl anbraten. | Gemüse, Ingwer und Kokosmilch dazu, 10 Minuten köcheln.
+
+Gemüsepfanne mit Tofu | hauptgericht | 25
+tofu 400, brokkoli 1st, paprika 1st, moehren 1st, sojasauce 30, rapsoel 15, reis 150
+Reis kochen. | Tofu würfeln und in Öl knusprig braten. | Gemüse dazu, 6 Minuten braten, mit Sojasoße ablöschen.
+
+Gebratener Reis mit Ei | hauptgericht | 20
+reis 150, eier 3st, erbsen 150, moehren 1st, fruehlingszwiebel 3st, sojasauce 30, rapsoel 15
+Reis kochen und abkühlen lassen. | Gemüse in Öl anbraten, Reis dazu. | Eier darüber verrühren, mit Sojasoße würzen.
+
+Shakshuka | hauptgericht | 25
+eier 4st, tomaten_dose 400, paprika 1st, zwiebel 1st, knoblauch 2st, olivenoel 15, vollkornbrot 150, salz 3
+Zwiebel, Paprika und Knoblauch in Öl anbraten. | Tomaten dazu, 10 Minuten köcheln. | Eier hineinschlagen und zugedeckt stocken lassen, mit Brot servieren.
+
+Vollkornwrap mit Hummus | hauptgericht | 10
+tortilla 4st, hummus 150, gurke 150, paprika 1st, eisbergsalat 100, feta 50
+Gemüse in Streifen schneiden. | Tortillas mit Hummus bestreichen, mit Gemüse und Feta füllen und einrollen.
+
+Hähnchen-Wraps | hauptgericht | 20
+tortilla 4st, haehnchenbrust 250, eisbergsalat 100, tomaten 2st, joghurt 100, rapsoel 10, salz 2
+Hähnchen in Streifen in Öl braten. | Joghurt mit Salz verrühren. | Tortillas mit Salat, Tomaten, Hähnchen und Soße füllen.
+
+Thunfischsalat | hauptgericht | 10
+thunfisch 150, eisbergsalat 200, mais 140, tomaten 2st, gurke 150, eier 2st, olivenoel 15, essig 15, vollkornbrot 100
+Eier hart kochen. | Salat und Gemüse schneiden, mit Thunfisch und Mais mischen. | Mit Öl und Essig anmachen, Eier darauf.
+
+Quinoa-Salat mit Feta | hauptgericht | 20
+quinoa 150, feta 100, gurke 200, cherrytomaten 200, fruehlingszwiebel 2st, olivenoel 20, zitrone 30, salz 3
+Quinoa in Salzwasser 15 Minuten kochen und abkühlen. | Gemüse klein schneiden. | Alles mit Feta, Öl und Zitronensaft mischen.
+
+Couscous-Salat | hauptgericht | 15
+couscous 150, paprika 1st, gurke 150, kichererbsen 265, petersilie 20, zitrone 30, olivenoel 20, salz 3
+Couscous mit 200 ml kochendem Salzwasser übergießen, 5 Minuten quellen lassen. | Gemüse würfeln. | Alles mit Kichererbsen, Petersilie, Öl und Zitrone mischen.
+
+Bulgur-Pfanne mit Gemüse | hauptgericht | 25
+bulgur 150, zucchini 1st, paprika 1st, tomatenmark 30, zwiebel 1st, joghurt 150, olivenoel 15, salz 3
+Zwiebel und Gemüse in Öl anbraten, Tomatenmark kurz mitrösten. | Bulgur und 350 ml Wasser dazu, 12 Minuten quellen lassen. | Mit Joghurt servieren.
+
+Hähnchen mit Ofengemüse | hauptgericht | 40
+haehnchenbrust 300, kartoffeln 400, paprika 1st, zucchini 1st, zwiebel 1st, olivenoel 25, salz 4
+Kartoffeln und Gemüse schneiden, mit Öl und Salz aufs Blech. | 20 Minuten bei 200 °C backen. | Gewürztes Hähnchen dazulegen und weitere 20 Minuten backen.
+
+Rinderhack-Bowl | hauptgericht | 25
+rinderhack 250, reis 150, mais 140, gurke 150, avocado 1st, joghurt 100, salz 3
+Reis kochen. | Hackfleisch krümelig braten und würzen. | Mit Reis, Mais, Gurke, Avocado und Joghurt in Schalen anrichten.
+
+Lachs mit Kartoffeln und Spinat | hauptgericht | 30
+lachs 2st, kartoffeln 500, spinat 300, knoblauch 1st, zitrone 30, rapsoel 10, salz 4
+Kartoffeln kochen. | Lachs in Öl 4 Minuten pro Seite braten. | Spinat mit Knoblauch erhitzen, alles mit Zitrone servieren.
+
+Seelachs mit Reis und Gemüse | hauptgericht | 30
+seelachs 2st, reis 150, brokkoli_tk 300, moehren 1st, zitrone 30, rapsoel 15, salz 3
+Reis kochen. | Gemüse dämpfen. | Fisch in Öl von beiden Seiten braten, mit Zitrone servieren.
+
+Ofenlachs mit Süßkartoffeln | hauptgericht | 35
+lachs 2st, suesskartoffel 1st, brokkoli 1st, olivenoel 20, zitrone 30, salz 3
+Süßkartoffel würfeln, mit Öl 15 Minuten bei 200 °C backen. | Brokkoli und Lachs dazu, weitere 15 Minuten backen. | Mit Zitrone beträufeln.
+
+Putengeschnetzeltes mit Reis | hauptgericht | 30
+putenbrust 300, champignons 250, zwiebel 1st, sahne 100, reis 150, rapsoel 10, petersilie 10, salz 3
+Reis kochen. | Pute in Streifen in Öl anbraten, herausnehmen. | Pilze und Zwiebel braten, Sahne dazu, Fleisch zurück in die Pfanne.
+
+Kartoffel-Gemüse-Gratin | hauptgericht | 50
+kartoffeln 600, brokkoli_tk 300, milch 200, sahne 100, gouda 80, salz 4
+Kartoffeln in dünne Scheiben schneiden, mit Brokkoli in eine Form schichten. | Milch, Sahne und Salz darübergießen, Käse darauf. | 40 Minuten bei 200 °C backen.
+
+Gefüllte Paprika mit Reis | hauptgericht | 50
+paprika 2st, reis 100, rinderhack 200, passierte_tomaten 500, zwiebel 1st, gouda 40, salz 3
+Reis halb gar kochen. | Hackfleisch mit Zwiebel braten, mit Reis mischen. | In die halbierten Paprika füllen, in Tomatensoße 30 Minuten bei 200 °C backen, mit Käse bestreuen.
+
+Gemüsesuppe mit Nudeln | hauptgericht | 30
+nudeln 100, moehren 2st, lauch 1st, kartoffeln 200, erbsen 100, gemuesebruehe 15, petersilie 10
+Gemüse klein schneiden. | In 1,2 Liter Brühe 15 Minuten kochen. | Nudeln dazu und weitere 8 Minuten kochen.
+
+Kürbissuppe | hauptgericht | 35
+kuerbis 700, kartoffeln 200, zwiebel 1st, kokosmilch 200, gemuesebruehe 10, ingwer 10, rapsoel 10, vollkornbrot 100
+Kürbis, Kartoffeln und Zwiebel würfeln, in Öl andünsten. | 700 ml Brühe und Ingwer dazu, 20 Minuten kochen. | Mit Kokosmilch pürieren, mit Brot servieren.
+
+Tomatensuppe mit Reis | hauptgericht | 25
+passierte_tomaten 500, tomaten_dose 400, zwiebel 1st, reis 80, gemuesebruehe 10, schmand 50, olivenoel 10
+Zwiebel in Öl andünsten. | Tomaten, Reis und 400 ml Brühe dazu, 18 Minuten köcheln. | Mit Schmand servieren.
+
+Brokkoli-Kartoffel-Suppe | hauptgericht | 30
+brokkoli 1st, kartoffeln 300, zwiebel 1st, gemuesebruehe 10, gouda 40, rapsoel 10
+Zwiebel in Öl andünsten. | Kartoffeln, Brokkoli und 800 ml Brühe dazu, 15 Minuten kochen. | Pürieren und mit Käse servieren.
+
+Weißkohl-Eintopf mit Hack | hauptgericht | 45
+weisskohl 600, rinderhack 200, kartoffeln 400, zwiebel 1st, gemuesebruehe 10, rapsoel 10
+Hack mit Zwiebel in Öl anbraten. | Kohl in Streifen und Kartoffeln in Würfeln dazu. | 800 ml Brühe dazu, 30 Minuten köcheln.
+
+Rotkohl mit Kartoffeln und Ei | hauptgericht | 40
+rotkohl 500, apfel 1st, zwiebel 1st, essig 20, kartoffeln 600, eier 4st, butter 10, zucker 10
+Rotkohl in Streifen mit Apfel, Zwiebel, Essig und Zucker 30 Minuten schmoren. | Kartoffeln kochen. | Eier kochen und alles zusammen servieren.
+
+Kohlrabi-Gemüse mit Kartoffeln | hauptgericht | 30
+kohlrabi 2st, kartoffeln 600, milch 200, weizenmehl 20, butter 15, petersilie 10, salz 4
+Kartoffeln kochen. | Kohlrabi würfeln und in wenig Wasser 10 Minuten garen. | Butter und Mehl anschwitzen, Milch einrühren, Kohlrabi und Petersilie dazu.
+
+Spinat mit Kartoffeln und Spiegelei | hauptgericht | 30
+spinat 500, kartoffeln 600, eier 4st, zwiebel 1st, sahne 50, rapsoel 10, salz 4
+Kartoffeln kochen. | Zwiebel in Öl andünsten, Spinat und Sahne dazu. | Spiegeleier braten und alles zusammen servieren.
+
+Seelachs mit Erbsen und Kartoffeln | hauptgericht | 30
+seelachs 2st, kartoffeln 500, erbsen 200, zitrone 30, rapsoel 20, salz 4
+Kartoffeln kochen. | Seelachs in Öl braten. | Erbsen erhitzen, alles mit Zitrone servieren.
+
+Halloumi mit Couscous und Gemüse | hauptgericht | 25
+halloumi 225, couscous 150, zucchini 1st, cherrytomaten 200, olivenoel 15, zitrone 20, salz 2
+Couscous mit 200 ml kochendem Salzwasser quellen lassen. | Zucchini und Tomaten in Öl braten. | Halloumi in Scheiben goldbraun braten, alles mit Zitrone servieren.
+
+Süßkartoffel-Bowl mit Kichererbsen | hauptgericht | 35
+suesskartoffel 1st, kichererbsen 265, quinoa 100, spinat 150, joghurt 150, olivenoel 20, salz 3
+Süßkartoffel würfeln, mit Kichererbsen und Öl 25 Minuten bei 200 °C backen. | Quinoa kochen. | Mit Spinat und Joghurt in Schalen anrichten.
+
+Mexikanische Reispfanne | hauptgericht | 30
+reis 150, kidneybohnen 250, mais 140, paprika 1st, tomaten_dose 400, zwiebel 1st, gouda 40, rapsoel 10
+Zwiebel und Paprika in Öl anbraten. | Reis, Tomaten und 300 ml Wasser dazu, 18 Minuten köcheln. | Bohnen und Mais unterheben, mit Käse bestreuen.
+
+Hähnchen-Gemüse-Reispfanne | hauptgericht | 30
+haehnchenbrust 250, reis 150, erbsen 150, paprika 1st, sojasauce 20, rapsoel 10
+Reis kochen. | Hähnchen würfeln und in Öl anbraten. | Gemüse und Reis dazu, mit Sojasoße würzen.
+
+Pasta mit Linsen und Spinat | hauptgericht | 25
+vollkornnudeln 250, rote_linsen 80, spinat 200, knoblauch 2st, olivenoel 15, parmesan 20, salz 4
+Nudeln kochen. | Linsen in 250 ml Wasser 10 Minuten garen. | Mit Spinat und Knoblauch in Öl erhitzen, mit Nudeln und Käse mischen.
+
+Ofengemüse mit Feta | hauptgericht | 40
+aubergine 1st, zucchini 1st, paprika 1st, zwiebel 1st, feta 150, olivenoel 25, vollkornbrot 150, salz 3
+Gemüse grob schneiden, mit Öl und Salz aufs Blech. | Feta darauf zerbröseln. | 30 Minuten bei 200 °C backen, mit Brot servieren.
+
+Kartoffel-Tomaten-Pfanne mit Mozzarella | hauptgericht | 30
+kartoffeln 600, cherrytomaten 250, mozzarella 125, zwiebel 1st, olivenoel 20, salz 4
+Kartoffeln kochen und vierteln. | Mit Zwiebel in Öl anbraten. | Tomaten und Mozzarella dazu, kurz schmelzen lassen.
+
+Pasta Caprese | hauptgericht | 20
+nudeln 250, cherrytomaten 250, mozzarella 125, olivenoel 20, knoblauch 1st, salz 4
+Nudeln kochen. | Tomaten halbieren und mit Knoblauch in Öl kurz schwenken. | Nudeln und Mozzarella-Würfel unterheben.
+
+Pfannkuchen mit Spinat und Käse | hauptgericht | 30
+weizenmehl 125, milch 250, eier 2st, spinat 300, gouda 60, rapsoel 15, salz 3
+Pfannkuchenteig aus Mehl, Milch, Eiern und Salz rühren und ausbacken. | Spinat erhitzen. | Pfannkuchen mit Spinat und Käse füllen und einrollen.
+
+Flammkuchen-Toast | hauptgericht | 20
+toast 6st, schmand 150, kochschinken 80, zwiebel 1st, gouda 50, eisbergsalat 150
+Toast mit Schmand bestreichen. | Mit Schinken, Zwiebelringen und Käse belegen. | 10 Minuten bei 220 °C backen, mit Salat servieren.
+
+Erbsensuppe | hauptgericht | 30
+erbsen 600, kartoffeln 200, zwiebel 1st, gemuesebruehe 10, schmand 50, rapsoel 10, vollkornbrot 100
+Zwiebel in Öl andünsten. | Erbsen, Kartoffeln und 800 ml Brühe dazu, 15 Minuten kochen. | Pürieren, mit Schmand und Brot servieren.
+
+Möhren-Ingwer-Suppe | hauptgericht | 30
+moehren 6st, kartoffeln 200, zwiebel 1st, ingwer 15, kokosmilch 200, gemuesebruehe 10, rapsoel 10, vollkornbrot 100
+Möhren, Kartoffeln und Zwiebel würfeln, in Öl andünsten. | Ingwer und 700 ml Brühe dazu, 20 Minuten kochen. | Mit Kokosmilch pürieren.
+
+Erdnuss-Nudeln mit Gemüse | hauptgericht | 20
+vollkornnudeln 250, erdnussmus 50, sojasauce 30, moehren 1st, paprika 1st, fruehlingszwiebel 2st, rapsoel 10
+Nudeln kochen. | Gemüse in Streifen in Öl anbraten. | Erdnussmus mit Sojasoße und etwas Nudelwasser verrühren, alles mischen.
+
+Pute mit Kartoffelpüree und Möhren | hauptgericht | 35
+putenbrust 300, kartoffeln 600, milch 150, butter 15, moehren 3st, rapsoel 10, salz 4
+Kartoffeln kochen, mit Milch und Butter zerstampfen. | Möhren in Scheiben garen. | Pute in Öl braten und alles zusammen servieren.
+
+Hähnchen-Salat mit Joghurt-Dressing | hauptgericht | 20
+haehnchenbrust 250, eisbergsalat 200, gurke 200, tomaten 2st, joghurt 150, broetchen 2st, rapsoel 10, salz 2
+Hähnchen in Öl braten und in Streifen schneiden. | Salat und Gemüse schneiden. | Mit Joghurt-Dressing und Brötchen servieren.
+
+Rührei-Pfanne mit Kartoffeln | hauptgericht | 25
+kartoffeln 500, eier 4st, paprika 1st, fruehlingszwiebel 2st, rapsoel 15, salz 4
+Gekochte Kartoffeln würfeln und in Öl anbraten. | Paprika dazu. | Verquirlte Eier darüber und stocken lassen.
+
+Bunte Linsen-Bowl | hauptgericht | 30
+linsen 150, naturreis 100, rucola 100, cherrytomaten 200, feta 80, balsamico 20, olivenoel 15
+Linsen 25 Minuten kochen, Reis separat kochen. | Tomaten halbieren. | Alles mit Rucola und Feta anrichten, mit Öl und Balsamico beträufeln.
+
+Blumenkohl-Curry mit Kichererbsen | hauptgericht | 30
+blumenkohl 600, kichererbsen 265, kokosmilch 250, zwiebel 1st, ingwer 10, naturreis 120, rapsoel 10, salz 3
+Reis kochen. | Zwiebel und Ingwer in Öl andünsten. | Blumenkohl, Kichererbsen und Kokosmilch dazu, 15 Minuten köcheln.
+
+Champignon-Omelett | hauptgericht | 20
+eier 5st, champignons 250, gouda 40, schnittlauch 10, rapsoel 10, mischbrot 100, salz 2
+Pilze in Öl braten. | Verquirlte Eier dazugeben, Käse darauf. | Zugedeckt stocken lassen, mit Schnittlauch und Brot servieren.
+
+Gemüse-Reis-Auflauf | hauptgericht | 45
+reis 150, zucchini 1st, paprika 1st, tomaten_dose 400, mozzarella 125, gemuesebruehe 5
+Reis mit Tomaten, Gemüse und 300 ml Brühe in eine Form geben. | Abgedeckt 30 Minuten bei 200 °C backen. | Mozzarella darauf, 10 Minuten überbacken.
+
+Pellkartoffeln mit Quark und Leinsamen | hauptgericht | 30
+kartoffeln 700, magerquark 300, milch 60, leinsamen 15, schnittlauch 10, gurke 200, salz 4
+Kartoffeln kochen. | Quark mit Milch, Schnittlauch und Salz verrühren. | Mit Leinsamen bestreuen, mit Gurke servieren.
+
+Lauch-Käse-Suppe | hauptgericht | 30
+lauch 2st, rinderhack 200, schmand 50, gouda 60, gemuesebruehe 10, rapsoel 10, vollkornbrot 100
+Hack in Öl anbraten. | Lauch in Ringen dazu, mit 800 ml Brühe 15 Minuten köcheln. | Schmand und Käse einrühren, mit Brot servieren.
+
+Gebratene Nudeln mit Gemüse | hauptgericht | 20
+spaghetti 200, weisskohl 200, moehren 1st, paprika 1st, eier 2st, sojasauce 30, rapsoel 15
+Nudeln kochen. | Gemüse in Streifen in Öl scharf anbraten. | Nudeln und Eier dazu, mit Sojasoße würzen.
+
+Apfel mit Erdnussmus | snack | 5
+apfel 2st, erdnussmus 30
+Äpfel in Spalten schneiden. | Mit Erdnussmus zum Dippen servieren.
+
+Gemüsesticks mit Hummus | snack | 10
+moehren 2st, gurke 200, paprika 1st, hummus 150
+Gemüse in Sticks schneiden. | Mit Hummus servieren.
+
+Nussmischung mit Rosinen | snack | 1
+walnuesse 30, mandeln 30, rosinen 30
+Alles mischen und portionieren.
+
+Quark mit Beeren | snack | 5
+magerquark 250, beeren_tk 150, honig 10
+Beeren auftauen lassen. | Mit Quark und Honig verrühren.
+
+Bananen-Smoothie | snack | 5
+banane 2st, milch 300, haferflocken 30, erdnussmus 20
+Alles im Mixer fein pürieren.
+
+Beeren-Smoothie | snack | 5
+beeren_tk 200, joghurt 200, haferdrink 200, banane 1st
+Alles im Mixer fein pürieren.
+
+Hüttenkäse mit Gurke | snack | 5
+huettenkaese 200, gurke 200, pfeffer 1
+Gurke würfeln. | Mit Hüttenkäse mischen und pfeffern.
+
+Gekochte Eier mit Tomate | snack | 10
+eier 2st, tomaten 2st, salz 1
+Eier 9 Minuten kochen. | Mit Tomatenscheiben und Salz servieren.
+
+Joghurt mit Mango | snack | 5
+joghurt 250, mango 1st
+Mango würfeln und unter den Joghurt heben.
+
+Orange und Mandeln | snack | 2
+orange 2st, mandeln 30
+Orangen schälen und mit Mandeln servieren.

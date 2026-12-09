@@ -1,5 +1,6 @@
 import { ListRow, ListSection, Screen } from '../components/ios';
-import { usePlan } from '../state/plan';
+import { MEAL_LABEL } from '../data';
+import { dayTotals, usePlan } from '../state/plan';
 import { euro, isSameDay } from '../utils/format';
 
 /** Übersicht: Infos zum heutigen Tag. */
@@ -7,8 +8,9 @@ export function HomeScreen() {
   const { plan } = usePlan();
   const now = new Date();
   const today = now.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' });
-  const dishes = plan?.find((d) => isSameDay(d.date, now))?.dishes ?? [];
-  const cost = dishes.reduce((s, d) => s + d.price, 0);
+  const day = plan?.find((d) => isSameDay(d.date, now));
+  const dishes = day?.dishes ?? [];
+  const totals = day ? dayTotals(day) : null;
 
   return (
     <Screen title="Übersicht" overline={today}>
@@ -21,16 +23,22 @@ export function HomeScreen() {
         }
       >
         {dishes.length ? (
-          dishes.map((d) => <ListRow key={d.id} title={d.name} subtitle={`${d.minutes} Min.`} />)
+          dishes.map((d) => (
+            <ListRow
+              key={d.id}
+              title={d.recipe.name}
+              subtitle={`${MEAL_LABEL[d.recipe.meal]} · ${d.recipe.minutes} Min. · ${d.recipe.perServing.kcal} kcal`}
+            />
+          ))
         ) : (
           <ListRow title="Noch keine Mahlzeiten geplant" subtitle="Tippe auf + und „Einkauf planen“" />
         )}
       </ListSection>
 
-      <ListSection header="Tagesziel">
-        <ListRow title="Kalorien" value="–" />
-        <ListRow title="Eiweiß" value="–" />
-        <ListRow title="Kosten heute" value={dishes.length ? euro(cost) : '–'} />
+      <ListSection header="Heute">
+        <ListRow title="Kalorien" value={totals?.kcal ? `${totals.kcal} kcal` : '–'} />
+        <ListRow title="Eiweiß" value={totals?.kcal ? `${Math.round(totals.protein)} g` : '–'} />
+        <ListRow title="Kosten heute" value={totals?.kcal ? euro(totals.cost) : '–'} />
       </ListSection>
     </Screen>
   );
