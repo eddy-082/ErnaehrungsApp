@@ -33,6 +33,8 @@ export const sizes = {
   switchHeight: 31,
   grabberWidth: 36, // Griff oben am Sheet
   grabberHeight: 5,
+  stepperWidth: 94, // Plus/Minus-Regler (UIStepper)
+  stepperHeight: 32,
   listIconSize: 29, // Icon-Kachel links in Listenzellen (wie in den iOS-Einstellungen)
   separatorWidth: 0.5,
 } as const;

@@ -91,3 +91,39 @@ export function ListIcon({ symbol, color }: IconProps) {
     </View>
   );
 }
+
+type RemoveProps = { onPress: () => void; accessibilityLabel: string };
+
+/** Rotes Minus im Kreis zum Entfernen einer Zeile (wie im iOS-Bearbeiten-Modus). */
+export function RemoveButton({ onPress, accessibilityLabel }: RemoveProps) {
+  const theme = useTheme();
+  const size = theme.spacing.xl + theme.spacing.xxs;
+  return (
+    <Pressable
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={accessibilityLabel}
+      style={({ pressed }) => ({
+        width: theme.sizes.minTouchTarget,
+        height: theme.sizes.minTouchTarget,
+        marginRight: -theme.spacing.m,
+        alignItems: 'center',
+        justifyContent: 'center',
+        opacity: pressed ? 0.6 : 1,
+      })}
+    >
+      <View
+        style={{
+          width: size,
+          height: size,
+          borderRadius: theme.radius.pill,
+          backgroundColor: theme.colors.systemRed,
+          alignItems: 'center',
+          justifyContent: 'center',
+        }}
+      >
+        <View style={{ width: size / 2, height: theme.spacing.xxs, borderRadius: 1, backgroundColor: '#FFFFFF' }} />
+      </View>
+    </Pressable>
+  );
+}
