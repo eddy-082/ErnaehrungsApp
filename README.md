@@ -18,3 +18,8 @@ npm start          # Expo-Dev-Server, z. B. für die Expo-Go-App auf dem iPhone
 npm run build:web  # statische Web-Version nach dist/
 npm run typecheck
 ```
+
+## Live-Vorschau in Claude
+
+`npm run build:preview` baut die Web-Version als eine einzige HTML-Datei (`preview/index.html`).
+Diese wird nach jeder Änderung als Claude-Artifact „Ernährungsplaner – Live-Vorschau“ neu veröffentlicht.
