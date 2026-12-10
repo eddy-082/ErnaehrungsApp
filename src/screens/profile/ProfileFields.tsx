@@ -260,15 +260,28 @@ export function BudgetFields() {
 export function MarketFields() {
   const { profile, updateProfile } = useProfile();
   const { colors } = useTheme();
+  const toggle = (m: Market) => {
+    const on = profile.markets.includes(m);
+    // Mindestens ein Supermarkt bleibt gewählt
+    if (on && profile.markets.length === 1) return;
+    const markets = (Object.keys(MARKETS) as Market[]).filter((k) => (k === m ? !on : profile.markets.includes(k)));
+    updateProfile({ markets });
+  };
   return (
-    <ChoiceSection
-      header="Supermarkt"
-      footer="Preise und Einkaufsliste richten sich danach."
-      options={MARKETS}
-      selected={profile.market}
-      onSelect={(market: Market) => updateProfile({ market })}
-      color={colors.systemBlue}
-    />
+    <ListSection
+      header="Supermärkte"
+      footer="Wähle alle, in denen du einkaufst. Die Preise sind vorerst Richtpreise auf Aldi- und Lidl-Niveau."
+    >
+      {(Object.keys(MARKETS) as Market[]).map((m) => (
+        <ListRow
+          key={m}
+          title={MARKETS[m].title}
+          leading={<ListIcon emoji={MARKETS[m].emoji} color={colors.systemBlue} />}
+          checked={profile.markets.includes(m)}
+          onPress={() => toggle(m)}
+        />
+      ))}
+    </ListSection>
   );
 }
 

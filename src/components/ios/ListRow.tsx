@@ -46,8 +46,7 @@ export function ListRow({ title, subtitle, value, leading, trailing, onPress, de
           </AppText>
         ) : null}
       </View>
-      {trailing ??
-        (value ? <AppText color="secondaryLabel">{value}</AppText> : null)}
+      {trailing ?? (value ? <AppText color="secondaryLabel">{value}</AppText> : null)}
       {checked ? (
         <AppText color="tint" weight="600">
           ✓
@@ -137,6 +136,43 @@ export function RemoveButton({ onPress, accessibilityLabel }: RemoveProps) {
         }}
       >
         <View style={{ width: size / 2, height: theme.spacing.xxs, borderRadius: 1, backgroundColor: '#FFFFFF' }} />
+      </View>
+    </Pressable>
+  );
+}
+
+type SwapProps = { onPress: () => void; accessibilityLabel: string };
+
+/** Runder Pfeil in Akzentfarbe zum Austauschen einer Zeile (z. B. „anderes Gericht“). */
+export function SwapButton({ onPress, accessibilityLabel }: SwapProps) {
+  const theme = useTheme();
+  const size = theme.spacing.xl + theme.spacing.xxs;
+  return (
+    <Pressable
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={accessibilityLabel}
+      style={({ pressed }) => ({
+        width: theme.sizes.minTouchTarget,
+        height: theme.sizes.minTouchTarget,
+        alignItems: 'center',
+        justifyContent: 'center',
+        opacity: pressed ? 0.4 : 1,
+      })}
+    >
+      <View
+        style={{
+          width: size,
+          height: size,
+          borderRadius: theme.radius.pill,
+          backgroundColor: `${theme.colors.tint}26`,
+          alignItems: 'center',
+          justifyContent: 'center',
+        }}
+      >
+        <AppText variant="subheadline" color="tint" weight="700">
+          ↻
+        </AppText>
       </View>
     </Pressable>
   );

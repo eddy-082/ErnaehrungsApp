@@ -19,6 +19,7 @@ export {
   INTOLERANCES,
   MARKETS,
   calculateTargets,
+  marketsLabel,
   recipeFits,
   targetsOf,
 } from './profile';

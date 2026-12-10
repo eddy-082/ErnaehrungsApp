@@ -6,7 +6,7 @@ import { EMPTY_PREFERENCES, Preferences } from './preferences';
 export type Goal = 'lose' | 'keep' | 'gain';
 export type Sex = 'female' | 'male';
 export type Activity = 'low' | 'medium' | 'high';
-export type Market = 'aldi' | 'lidl';
+export type Market = 'aldi' | 'lidl' | 'rewe' | 'edeka' | 'kaufland' | 'penny' | 'netto';
 export type Intolerance = 'lactose' | 'gluten' | 'nuts' | 'egg' | 'soy' | 'fish';
 
 /** Tagesziele: kcal, sonst Gramm */
@@ -28,7 +28,8 @@ export type Profile = {
   intolerances: Intolerance[];
   /** Euro pro Woche */
   budget: number;
-  market: Market;
+  /** Supermärkte, in denen eingekauft wird (mindestens einer) */
+  markets: Market[];
   preferences: Preferences;
   /** Eigene Tagesziele; null = automatisch aus Körperdaten und Ziel berechnet */
   customTargets: Targets | null;
@@ -46,7 +47,7 @@ export const DEFAULT_PROFILE: Profile = {
   diet: 'meat',
   intolerances: [],
   budget: 50,
-  market: 'aldi',
+  markets: ['aldi', 'lidl'],
   preferences: EMPTY_PREFERENCES,
   customTargets: null,
 };
@@ -120,7 +121,18 @@ export const INTOLERANCES: Record<Intolerance, { emoji: string; title: string; i
 export const MARKETS: Record<Market, Option> = {
   aldi: { emoji: '🛒', title: 'Aldi' },
   lidl: { emoji: '🛍️', title: 'Lidl' },
+  rewe: { emoji: '🧺', title: 'Rewe' },
+  edeka: { emoji: '🏪', title: 'Edeka' },
+  kaufland: { emoji: '🏬', title: 'Kaufland' },
+  penny: { emoji: '🪙', title: 'Penny' },
+  netto: { emoji: '🏷️', title: 'Netto' },
 };
+
+/** z. B. "Aldi, Lidl" oder "Aldi, Lidl +2" */
+export function marketsLabel(markets: Market[]): string {
+  const names = markets.map((m) => MARKETS[m].title);
+  return names.length > 2 ? `${names.slice(0, 2).join(', ')} +${names.length - 2}` : names.join(', ');
+}
 
 /** Welche Rezept-Ernährungsformen zu einer Ernährungsform des Profils passen */
 const ALLOWED_DIETS: Record<Diet, Diet[]> = {

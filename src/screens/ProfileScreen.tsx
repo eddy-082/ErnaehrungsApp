@@ -1,7 +1,7 @@
 import { View } from 'react-native';
 
 import { AppText, ListIcon, ListRow, ListSection, Screen, Sheet, Switch } from '../components/ios';
-import { ACTIVITIES, DIETS, GOALS, INTOLERANCES, MARKETS, Targets, targetsOf } from '../data';
+import { ACTIVITIES, DIETS, GOALS, INTOLERANCES, marketsLabel, Targets, targetsOf } from '../data';
 import { useProfile } from '../state/profile';
 import { useAppearance, useTheme } from '../theme';
 import { euro } from '../utils/format';
@@ -26,7 +26,7 @@ const SHEET_TITLE: Record<ProfileField, string> = {
   goal: 'Ziel',
   body: 'Über dich',
   diet: 'Ernährung',
-  shopping: 'Budget und Supermarkt',
+  shopping: 'Budget und Supermärkte',
   preferences: 'Vorlieben',
 };
 
@@ -137,9 +137,9 @@ export function ProfileScreen({ onEdit }: { onEdit: (field: ProfileField) => voi
           onPress={() => onEdit('shopping')}
         />
         <ListRow
-          title="Supermarkt"
-          value={MARKETS[profile.market].title}
-          leading={<ListIcon emoji={MARKETS[profile.market].emoji} color={colors.systemBlue} />}
+          title={profile.markets.length > 1 ? 'Supermärkte' : 'Supermarkt'}
+          value={marketsLabel(profile.markets)}
+          leading={<ListIcon emoji="🛒" color={colors.systemBlue} />}
           onPress={() => onEdit('shopping')}
         />
       </ListSection>

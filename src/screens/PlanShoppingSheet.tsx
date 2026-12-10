@@ -6,19 +6,29 @@ import {
   Button,
   CalendarPicker,
   ChipGroup,
+  ListIcon,
   ListRow,
   ListSection,
   RemoveButton,
   Sheet,
+  SwapButton,
   Stepper,
   TextField,
 } from '../components/ios';
-import { EMPTY_PREFERENCES, PREFERENCE_OPTIONS, PREFERENCE_TITLES, PreferenceGroup, Preferences, recipeFits } from '../data';
-import { PlannedDay, dayTotals, shoppingCost, suggestDishes, totalCost, usePlan } from '../state/plan';
+import {
+  EMPTY_PREFERENCES,
+  PREFERENCE_OPTIONS,
+  PREFERENCE_TITLES,
+  PreferenceGroup,
+  Preferences,
+  Recipe,
+  recipeFits,
+  targetsOf,
+} from '../data';
+import { PlannedDay, dayTotals, replaceDish, shoppingCost, suggestDishes, totalCost, usePlan } from '../state/plan';
 import { useProfile } from '../state/profile';
-import { recipeSubtitle } from './RecipesScreen';
 import { useTheme } from '../theme';
-import { addDays, dayLabel, euro, parseAmount } from '../utils/format';
+import { addDays, dayLabel, euro, parseAmount, portionsLabel } from '../utils/format';
 
 type Props = {
   visible: boolean;
@@ -51,7 +61,7 @@ export function PlanShoppingSheet({ visible, onClose, onDone }: Props) {
   const [step, setStep] = useState<'settings' | 'preferences' | 'suggestions'>('settings');
   const [dates, setDates] = useState<Date[]>(nextWeek);
   const [budgetText, setBudgetText] = useState('');
-  const [dishesPerDay, setDishesPerDay] = useState(2);
+  const [dishesPerDay, setDishesPerDay] = useState(3);
   const [preferences, setPreferences] = useState<Preferences>(EMPTY_PREFERENCES);
   const [suggestions, setSuggestions] = useState<PlannedDay[]>([]);
   const { profile } = useProfile();
@@ -74,12 +84,23 @@ export function PlanShoppingSheet({ visible, onClose, onDone }: Props) {
     setStep('settings');
   };
 
+  const targets = targetsOf(profile);
+  const settings = {
+    dates,
+    budget,
+    dishesPerDay,
+    preferences,
+    targets,
+    allowed: (r: Recipe) => recipeFits(r, profile),
+  };
+
   const suggest = () => {
-    setSuggestions(
-      suggestDishes({ dates, budget, dishesPerDay, preferences, allowed: (r) => recipeFits(r, profile) }),
-    );
+    setSuggestions(suggestDishes(settings));
     setStep('suggestions');
   };
+
+  /** Keine Lust auf ein Gericht: durch ein anderes derselben Art ersetzen */
+  const swap = (dayIndex: number, id: string) => setSuggestions((prev) => replaceDish(prev, dayIndex, id, settings));
 
   const remove = (dayIndex: number, id: string) =>
     setSuggestions((prev) =>
@@ -206,9 +227,9 @@ export function PlanShoppingSheet({ visible, onClose, onDone }: Props) {
   const cost = totalCost(suggestions);
   const shopping = shoppingCost(suggestions);
   const count = suggestions.reduce((n, d) => n + d.dishes.length, 0);
-  const avgKcal = Math.round(
-    suggestions.reduce((n, d) => n + dayTotals(d).kcal, 0) / Math.max(suggestions.length, 1),
-  );
+  const avg = (key: 'kcal' | 'protein') =>
+    Math.round(suggestions.reduce((n, d) => n + dayTotals(d)[key], 0) / Math.max(suggestions.length, 1));
+  const de = (n: number) => Math.round(n).toLocaleString('de-DE');
 
   return (
     <Sheet
@@ -221,41 +242,69 @@ export function PlanShoppingSheet({ visible, onClose, onDone }: Props) {
     >
       <ListSection
         footer={
-          (shopping > budget ? 'Günstiger geht es mit diesen Rezepten nicht. ' : '') +
-          `Ganze Packungen zu Normalpreisen von Aldi und Lidl. Davon verbrauchst du ca. ${euro(cost)}, der Rest bleibt als Vorrat.`
+          (shopping > budget ? 'Für deine Tagesziele reicht das Budget nicht ganz. ' : '') +
+          `Ganze Packungen zu Richtpreisen. Davon verbrauchst du ca. ${euro(cost)}, der Rest bleibt als Vorrat. ` +
+          'Ø = Durchschnitt pro Tag. Die Portionen sind so gewählt, dass jeder Tag deine Tagesziele trifft. Mit ↻ tauschst du ein Gericht aus.'
         }
       >
-        <ListRow title="Gerichte" value={String(count)} />
-        <ListRow title="Einkauf ca." value={euro(shopping)} />
-        <ListRow title="Budget" value={euro(budget)} />
-        <ListRow title="Kalorien pro Tag (Ø)" value={`${avgKcal} kcal`} />
+        <ListRow
+          title="Kalorien"
+          leading={<ListIcon emoji="🔥" color={theme.colors.systemRed} />}
+          value={`Ø ${de(avg('kcal'))} / ${de(targets.kcal)} kcal`}
+        />
+        <ListRow
+          title="Eiweiß"
+          leading={<ListIcon emoji="🥩" color={theme.colors.systemPink} />}
+          value={`Ø ${de(avg('protein'))} / ${de(targets.protein)} g`}
+        />
+        <ListRow
+          title="Einkauf ca."
+          leading={<ListIcon emoji="🛒" color={theme.colors.systemGreen} />}
+          value={`${euro(shopping)} / ${euro(budget)}`}
+        />
+        <ListRow
+          title="Gerichte"
+          leading={<ListIcon emoji="🍽️" color={theme.colors.systemOrange} />}
+          value={String(count)}
+        />
       </ListSection>
 
-      {suggestions.map((day, dayIndex) => (
-        <ListSection
-          key={day.date.toDateString()}
-          header={dayLabel(day.date)}
-          footer={day.dishes.length ? `${dayTotals(day).kcal} kcal · ${Math.round(dayTotals(day).protein)} g Eiweiß` : undefined}
-        >
-          {day.dishes.length === 0 ? (
-            <ListRow title="Keine Gerichte" subtitle="Alle entfernt" />
-          ) : (
-            day.dishes.map((dish) => (
-              <ListRow
-                key={dish.id}
-                title={dish.recipe.name}
-                subtitle={recipeSubtitle(dish.recipe)}
-                trailing={
-                  <RemoveButton
-                    onPress={() => remove(dayIndex, dish.id)}
-                    accessibilityLabel={`${dish.recipe.name} entfernen`}
-                  />
-                }
-              />
-            ))
-          )}
-        </ListSection>
-      ))}
+      {suggestions.map((day, dayIndex) => {
+        const t = dayTotals(day);
+        return (
+          <ListSection
+            key={day.date.toDateString()}
+            header={dayLabel(day.date)}
+            footer={
+              day.dishes.length ? `🔥 ${de(t.kcal)} kcal · 🥩 ${de(t.protein)} g Eiweiß · ${euro(t.cost)}` : undefined
+            }
+          >
+            {day.dishes.length === 0 ? (
+              <ListRow title="Keine Gerichte" subtitle="Alle entfernt" />
+            ) : (
+              day.dishes.map((dish) => (
+                <ListRow
+                  key={dish.id}
+                  title={dish.recipe.name}
+                  subtitle={`${portionsLabel(dish.portions)} · ${de(dish.recipe.perServing.kcal * dish.portions)} kcal · ${dish.recipe.minutes} Min.`}
+                  trailing={
+                    <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                      <SwapButton
+                        onPress={() => swap(dayIndex, dish.id)}
+                        accessibilityLabel={`${dish.recipe.name} ersetzen`}
+                      />
+                      <RemoveButton
+                        onPress={() => remove(dayIndex, dish.id)}
+                        accessibilityLabel={`${dish.recipe.name} entfernen`}
+                      />
+                    </View>
+                  }
+                />
+              ))
+            )}
+          </ListSection>
+        );
+      })}
     </Sheet>
   );
 }

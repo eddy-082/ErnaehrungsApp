@@ -11,7 +11,7 @@ import {
   ProgressRing,
   SetupScreen,
 } from '../components/ios';
-import { DIETS, GOALS, MARKETS, Targets, targetsOf } from '../data';
+import { DIETS, GOALS, marketsLabel, Targets, targetsOf } from '../data';
 import { useProfile } from '../state/profile';
 import { useTheme } from '../theme';
 import { euro } from '../utils/format';
@@ -61,7 +61,7 @@ export function OnboardingScreen() {
         emoji: '🛒',
         color: colors.systemGreen,
         title: 'Einkaufsliste',
-        text: 'Automatisch für Aldi oder Lidl zusammengestellt',
+        text: 'Automatisch für deine Supermärkte zusammengestellt',
       },
       { emoji: '💶', color: colors.systemOrange, title: 'Budget', text: 'Du legst fest, was die Woche kosten darf' },
     ];
@@ -137,8 +137,8 @@ export function OnboardingScreen() {
         <EmojiHero
           emoji="💶"
           color={colors.systemGreen}
-          title="Budget und Supermarkt"
-          subtitle="Wie viel darf dein Essen pro Woche kosten, und wo kaufst du ein?"
+          title="Budget und Supermärkte"
+          subtitle="Wie viel darf dein Essen pro Woche kosten, und wo kaufst du ein? Du kannst mehrere Supermärkte wählen."
         />
         <BudgetFields />
         <MarketFields />
@@ -215,9 +215,9 @@ export function OnboardingScreen() {
           leading={<ListIcon emoji="💶" color={colors.systemGreen} />}
         />
         <ListRow
-          title="Supermarkt"
-          value={MARKETS[profile.market].title}
-          leading={<ListIcon emoji={MARKETS[profile.market].emoji} color={colors.systemBlue} />}
+          title={profile.markets.length > 1 ? 'Supermärkte' : 'Supermarkt'}
+          value={marketsLabel(profile.markets)}
+          leading={<ListIcon emoji="🛒" color={colors.systemBlue} />}
         />
       </ListSection>
     </SetupScreen>

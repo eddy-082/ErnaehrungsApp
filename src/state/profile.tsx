@@ -26,7 +26,12 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     AsyncStorage.getItem(KEY)
       .then((saved) => {
-        if (saved) setProfile({ ...DEFAULT_PROFILE, ...JSON.parse(saved) });
+        if (!saved) return;
+        const data = JSON.parse(saved);
+        // Früher gab es nur einen Supermarkt („market“), jetzt eine Liste
+        if (data.market && !data.markets) data.markets = [data.market];
+        delete data.market;
+        setProfile({ ...DEFAULT_PROFILE, ...data });
       })
       .catch(() => {})
       .finally(() => setLoaded(true));

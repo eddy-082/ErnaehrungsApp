@@ -5,7 +5,7 @@ export { CalendarPicker } from './CalendarPicker';
 export { ChipGroup } from './ChipGroup';
 export { EmojiHero } from './EmojiHero';
 export { FloatingButton } from './FloatingButton';
-export { ListIcon, ListRow, RemoveButton } from './ListRow';
+export { ListIcon, ListRow, RemoveButton, SwapButton } from './ListRow';
 export { ListSection } from './ListSection';
 export { PageDots } from './PageDots';
 export { ProgressBar } from './ProgressBar';

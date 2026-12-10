@@ -5,7 +5,7 @@ import { MEAL_LABEL, Meal, Targets, targetsOf } from '../data';
 import { dayTotals, shoppingCost, usePlan } from '../state/plan';
 import { useProfile } from '../state/profile';
 import { useTheme } from '../theme';
-import { euro, isSameDay } from '../utils/format';
+import { euro, isSameDay, portionsLabel } from '../utils/format';
 import { MACRO_EMOJI, targetColor } from './profile/ProfileFields';
 
 const MEAL_EMOJI: Record<Meal, string> = { breakfast: '🥣', main: '🍽️', snack: '🍎' };
@@ -112,7 +112,7 @@ export function HomeScreen({ onPlan, onShopping, onTargets }: Props) {
             <ListRow
               key={d.id}
               title={d.recipe.name}
-              subtitle={`${MEAL_LABEL[d.recipe.meal]} · ${d.recipe.minutes} Min. · ${d.recipe.perServing.kcal} kcal`}
+              subtitle={`${MEAL_LABEL[d.recipe.meal]} · ${portionsLabel(d.portions)} · ${Math.round(d.recipe.perServing.kcal * d.portions)} kcal`}
               leading={<ListIcon emoji={MEAL_EMOJI[d.recipe.meal]} color={colors.systemOrange} />}
             />
           ))
