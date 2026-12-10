@@ -13,6 +13,8 @@ export type PlanSettings = {
   budget: number;
   dishesPerDay: number;
   preferences: Preferences;
+  /** Nur Rezepte, die hier true liefern (Ernährungsform, Unverträglichkeiten) */
+  allowed?: (recipe: Recipe) => boolean;
 };
 
 type PlanState = { plan: PlannedDay[] | null; setPlan: (plan: PlannedDay[]) => void };
@@ -80,7 +82,7 @@ function useStock(recipe: Recipe, stock: Map<string, number>): void {
  * Für Abwechslung wird aus den passendsten Rezepten zufällig gewählt; jedes Rezept kommt
  * erst wieder dran, wenn alle anderen seiner Art einmal dran waren.
  */
-function planOnce({ dates, budget, dishesPerDay, preferences }: PlanSettings): PlannedDay[] {
+function planOnce({ dates, budget, dishesPerDay, preferences, allowed }: PlanSettings): PlannedDay[] {
   const slots = DAY_SLOTS[Math.min(Math.max(dishesPerDay, 1), 6)];
   const pools: Record<Meal, Recipe[]> = { breakfast: [], main: [], snack: [] };
   const stock = new Map<string, number>();
@@ -91,7 +93,12 @@ function planOnce({ dates, budget, dishesPerDay, preferences }: PlanSettings): P
   return dates.map((date, day) => ({
     date,
     dishes: slots.map((meal, i) => {
-      if (pools[meal].length === 0) pools[meal] = shuffle(RECIPES.filter((r) => r.meal === meal));
+      if (pools[meal].length === 0) {
+        const ofMeal = RECIPES.filter((r) => r.meal === meal);
+        const fitting = allowed ? ofMeal.filter(allowed) : ofMeal;
+        // Falls (fast) nichts passt, lieber alle Rezepte dieser Art nehmen als gar keins
+        pools[meal] = shuffle(fitting.length ? fitting : ofMeal);
+      }
       // Bezahlbar ist, was für jedes übrige Gericht noch gut die Hälfte des Durchschnitts
       // übrig lässt (spätere Gerichte nutzen oft Reste). So darf eine Packung Hähnchen am
       // Anfang mehr kosten, wenn ihr Rest später weiterverwendet wird.
@@ -153,9 +160,11 @@ export function dayTotals(day: PlannedDay) {
     (t, { recipe }) => ({
       kcal: t.kcal + recipe.perServing.kcal,
       protein: t.protein + recipe.perServing.protein,
+      carbs: t.carbs + recipe.perServing.carbs,
+      fat: t.fat + recipe.perServing.fat,
       cost: t.cost + recipe.pricePerServing,
     }),
-    { kcal: 0, protein: 0, cost: 0 },
+    { kcal: 0, protein: 0, carbs: 0, fat: 0, cost: 0 },
   );
 }
 

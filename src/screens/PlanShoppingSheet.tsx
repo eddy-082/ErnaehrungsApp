@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { View } from 'react-native';
 
 import {
@@ -13,8 +13,9 @@ import {
   Stepper,
   TextField,
 } from '../components/ios';
-import { EMPTY_PREFERENCES, PREFERENCE_OPTIONS, PREFERENCE_TITLES, PreferenceGroup, Preferences } from '../data';
+import { EMPTY_PREFERENCES, PREFERENCE_OPTIONS, PREFERENCE_TITLES, PreferenceGroup, Preferences, recipeFits } from '../data';
 import { PlannedDay, dayTotals, shoppingCost, suggestDishes, totalCost, usePlan } from '../state/plan';
+import { useProfile } from '../state/profile';
 import { recipeSubtitle } from './RecipesScreen';
 import { useTheme } from '../theme';
 import { addDays, dayLabel, euro, parseAmount } from '../utils/format';
@@ -53,6 +54,15 @@ export function PlanShoppingSheet({ visible, onClose, onDone }: Props) {
   const [dishesPerDay, setDishesPerDay] = useState(2);
   const [preferences, setPreferences] = useState<Preferences>(EMPTY_PREFERENCES);
   const [suggestions, setSuggestions] = useState<PlannedDay[]>([]);
+  const { profile } = useProfile();
+
+  // Beim Öffnen Budget und Vorlieben aus dem Profil vorschlagen (Wochenbudget anteilig für die Tage)
+  useEffect(() => {
+    if (!visible) return;
+    setBudgetText(String(Math.round((profile.budget * dates.length) / 7)));
+    setPreferences(profile.preferences);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [visible]);
 
   const budget = parseAmount(budgetText);
   const days = dates.length;
@@ -65,7 +75,9 @@ export function PlanShoppingSheet({ visible, onClose, onDone }: Props) {
   };
 
   const suggest = () => {
-    setSuggestions(suggestDishes({ dates, budget, dishesPerDay, preferences }));
+    setSuggestions(
+      suggestDishes({ dates, budget, dishesPerDay, preferences, allowed: (r) => recipeFits(r, profile) }),
+    );
     setStep('suggestions');
   };
 
