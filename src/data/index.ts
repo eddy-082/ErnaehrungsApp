@@ -11,6 +11,19 @@ export {
   preferenceScore,
 } from './preferences';
 export type { PreferenceGroup, Preferences } from './preferences';
+export {
+  ACTIVITIES,
+  DEFAULT_PROFILE,
+  DIETS,
+  GOALS,
+  INTOLERANCES,
+  MARKETS,
+  calculateTargets,
+  marketsLabel,
+  recipeFits,
+  targetsOf,
+} from './profile';
+export type { Activity, Goal, Intolerance, Market, Profile, Sex, Targets } from './profile';
 export type { Diet, Ingredient, Meal, Nutrients, Recipe, RecipeIngredient } from './types';
 
 const BY_ID = new Map(INGREDIENTS.map((i) => [i.id, i]));

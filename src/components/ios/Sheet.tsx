@@ -23,8 +23,8 @@ type Props = {
    * large: fast ganze Bildschirmhöhe, Inhalt scrollt (für Eingaben)
    */
   size?: 'medium' | 'large';
-  /** Links in der Leiste, Standard: „Abbrechen“ (schließt) */
-  leftAction?: BarAction;
+  /** Links in der Leiste, Standard: „Abbrechen“ (schließt); null = nichts */
+  leftAction?: BarAction | null;
   /** Rechts in der Leiste, z. B. „Fertig“ */
   rightAction?: BarAction;
   /** Bereich unten, der beim Scrollen stehen bleibt (z. B. Hauptbutton) */
@@ -53,7 +53,7 @@ export function Sheet({ visible, onClose, title, size = 'medium', leftAction, ri
 
   if (!mounted) return null;
 
-  const left = leftAction ?? { title: 'Abbrechen', onPress: onClose };
+  const left = leftAction === null ? null : (leftAction ?? { title: 'Abbrechen', onPress: onClose });
   const large = size === 'large';
 
   const barButton = (action: BarAction, side: 'left' | 'right') => (
@@ -114,7 +114,7 @@ export function Sheet({ visible, onClose, title, size = 'medium', leftAction, ri
             justifyContent: 'center',
           }}
         >
-          {barButton(left, 'left')}
+          {left ? barButton(left, 'left') : null}
           <AppText variant="headline" accessibilityRole="header">
             {title}
           </AppText>

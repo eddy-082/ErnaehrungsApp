@@ -9,10 +9,17 @@ export function AddSheet({ visible, onClose, onPlanShopping }: Props) {
 
   return (
     <Sheet visible={visible} onClose={onClose} title="Hinzufügen">
-      <ListSection footer="Mahlzeit und Gericht hinzufügen folgen bald.">
-        <ListRow title="Mahlzeit hinzufügen" onPress={onClose} leading={<ListIcon symbol="＋" color={colors.systemGreen} />} />
-        <ListRow title="Gericht hinzufügen" onPress={onClose} leading={<ListIcon symbol="☰" color={colors.systemOrange} />} />
-        <ListRow title="Einkauf planen" onPress={onPlanShopping} leading={<ListIcon symbol="€" color={colors.systemBlue} />} />
+      <ListSection footer="„Mahlzeit hinzufügen“ folgt bald.">
+        <ListRow
+          title="Mahlzeit hinzufügen"
+          onPress={onClose}
+          leading={<ListIcon symbol="＋" color={colors.systemGreen} />}
+        />
+        <ListRow
+          title="Einkauf planen"
+          onPress={onPlanShopping}
+          leading={<ListIcon symbol="€" color={colors.systemBlue} />}
+        />
       </ListSection>
     </Sheet>
   );

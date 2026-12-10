@@ -38,4 +38,10 @@ export const sizes = {
   listIconSize: 29, // Icon-Kachel links in Listenzellen (wie in den iOS-Einstellungen)
   chipHeight: 34, // Auswahl-Kapsel (ChipGroup)
   separatorWidth: 0.5,
+  segmentHeight: 32, // Segmented Control (UISegmentedControl)
+  pageDot: 8, // Seitenpunkte (UIPageControl)
+  hero: 112, // Kreis mit großem Emoji im Onboarding
+  ring: 64, // Fortschrittsring (wie die Aktivitätsringe)
+  ringStroke: 7,
+  progressBar: 6, // Fortschrittsbalken (UIProgressView, etwas kräftiger)
 } as const;

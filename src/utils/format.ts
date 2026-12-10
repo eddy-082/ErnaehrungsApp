@@ -24,3 +24,10 @@ export function parseAmount(text: string): number {
   const n = Number(text.replace(',', '.').trim());
   return Number.isFinite(n) ? n : 0;
 }
+
+/** z. B. "1 Portion", "1,5 Portionen", "¾ Portion" */
+export function portionsLabel(p: number): string {
+  const frac: Record<number, string> = { 0.25: '¼', 0.5: '½', 0.75: '¾' };
+  const text = frac[p] ?? p.toLocaleString('de-DE', { maximumFractionDigits: 2 });
+  return `${text} ${p > 1 ? 'Portionen' : 'Portion'}`;
+}
